@@ -1,0 +1,250 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#03090F">
+  <meta name="description" content="Курсы фридайвинга Molchanovs и AIDA: от первых задержек дыхания до тренировок на глубине 42 метра.">
+  <title>Курсы фридайвинга — FREEDIVING INTERNATIONAL</title>
+  <style>
+    :root{color-scheme:dark;--bg:#03090F;--card:#0A1622;--line:rgba(255,255,255,.09);--cy:#00D4FF;--tx:#E8F4FA;--mut:#91A9B8}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    .hdr{position:fixed;inset:0 0 auto;z-index:50;height:82px;min-height:82px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(3,9,15,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    .bar{display:grid;width:min(1360px,100%);max-width:1360px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:56px;min-height:54px;margin:auto}
+    .nav-group{display:flex;align-items:center;gap:28px;color:#FFFFFF;font-size:16px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+    .nav-left{justify-content:flex-end}.nav-right{justify-content:flex-start}
+    .nav-group a{transition:color .2s ease}
+    .nav-group a:hover{color:var(--cy)}
+    .nav-group a[aria-current=page]{color:#fff}
+    .site-brand{display:grid;justify-items:center;gap:5px;color:#fff;text-align:center}
+    .header-logo{display:block;height:64px;width:auto;object-fit:contain;filter:brightness(1.1)}
+    .btn{display:inline-flex;min-height:46px;align-items:center;justify-content:center;padding:0 22px;border:1px solid var(--line);border-radius:999px;font-weight:700;transition:transform .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{border-color:var(--cy);background:var(--cy);color:#03090F;box-shadow:0 0 28px rgba(0,212,255,.2)}
+    .btn-secondary{background:rgba(255,255,255,.04)}
+    .menu-toggle{display:none;width:42px;height:42px;place-content:center;gap:5px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#fff;cursor:pointer}
+    .menu-toggle span{display:block;width:17px;height:1.5px;background:currentColor;transition:transform .2s ease}
+    .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+    .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+    .header-spacer{display:none}
+    .mobile-drawer{display:none}
+    body.menu-open{overflow:hidden}
+    .mono{color:var(--mut);font:11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.08em}
+    .hero{position:relative;overflow:hidden;padding:clamp(72px,12vw,142px) 0 88px;background:radial-gradient(ellipse at 75% 15%,rgba(0,212,255,.2),transparent 40%),linear-gradient(180deg,#071d2b,#03090F 95%)}
+    .hero:before{position:absolute;inset:0;pointer-events:none;content:"";opacity:.25;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:56px 56px;mask-image:radial-gradient(ellipse at 65% 20%,#000,transparent 70%)}
+    .hero-content{position:relative;max-width:760px}
+    .eyebrow{display:flex;align-items:center;gap:9px;color:var(--cy)}
+    .eyebrow:before{width:24px;height:1px;background:currentColor;content:""}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{letter-spacing:-.035em;line-height:1.13}
+    h1{margin-top:20px;font-size:clamp(40px,7vw,76px);font-weight:650}
+    h1 span{color:var(--cy)}
+    .lead{max-width:650px;margin-top:20px;color:#A9C0CD;font-size:clamp(17px,2.2vw,20px)}
+    .actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:58px}
+    .metric,.card,.panel{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,rgba(14,32,46,.92),var(--card) 55%);box-shadow:inset 0 0 34px rgba(0,212,255,.035),0 18px 40px -28px #000}
+    .metric{padding:20px}
+    .metric strong{display:block;color:var(--cy);font-size:28px;line-height:1.2}
+    .metric span{display:block;margin-top:6px;color:var(--mut);font-size:13px}
+    section.content{padding:76px 0}
+    .section-head{max-width:680px;margin-bottom:30px}
+    .section-head h2{margin-top:10px;font-size:clamp(30px,5vw,48px)}
+    .section-head p{margin-top:13px;color:var(--mut)}
+    .courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .card{display:flex;min-height:100%;flex-direction:column;overflow:hidden}
+    .cover{position:relative;min-height:170px;padding:20px;display:flex;align-items:flex-end;overflow:hidden;background:radial-gradient(ellipse at 30% 5%,rgba(0,212,255,.38),transparent 55%),linear-gradient(155deg,#0b4a63,#062536 60%,#04131f)}
+    .cover.deep{background:radial-gradient(ellipse at 72% 5%,rgba(0,150,255,.38),transparent 55%),linear-gradient(165deg,#05253f,#030f1c)}
+    .cover:after{position:absolute;right:-10%;bottom:-88px;width:120%;height:130px;border:1px solid rgba(255,255,255,.2);border-radius:50%;content:"";box-shadow:0 -16px rgba(255,255,255,.025),0 -32px rgba(255,255,255,.02);transform:rotate(-8deg)}
+    .cover .mono{position:relative;z-index:1;color:#CFE9F5}
+    .card-body{display:flex;flex:1;flex-direction:column;padding:22px}
+    .card h3{margin-top:7px;font-size:24px}
+    .card p{margin-top:12px;color:var(--mut);font-size:14px}
+    .facts{display:grid;gap:8px;margin:20px 0;color:#C6D9E3;font-size:14px}
+    .facts span:before{margin-right:9px;color:var(--cy);content:"✓"}
+    .price{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;align-items:end;justify-content:space-between;gap:12px}
+    .price strong{color:var(--cy);font-size:23px}
+    .price small{display:block;color:var(--mut);font-size:12px}
+    .price .btn{min-height:40px;padding:0 16px;font-size:13px}
+    .safety{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;padding:clamp(24px,5vw,48px)}
+    .safety h2{margin-top:10px;font-size:clamp(28px,4vw,42px)}
+    .safety p{margin-top:14px;color:var(--mut)}
+    .safety-list{display:grid;gap:12px}
+    .safety-item{padding:16px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.025)}
+    .safety-item strong{display:block}
+    .safety-item span{display:block;margin-top:4px;color:var(--mut);font-size:13px}
+    .cta{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,5vw,42px);border:1px solid rgba(0,212,255,.2);border-radius:24px;background:radial-gradient(ellipse at 90% 0,rgba(0,212,255,.16),transparent 45%),#091925}
+    .cta h2{font-size:clamp(26px,4vw,38px)}
+    .cta p{margin-top:9px;color:var(--mut)}
+    footer{padding:26px 0;border-top:1px solid var(--line);color:var(--mut);font-size:13px}
+    .foot{display:flex;justify-content:space-between;gap:16px}
+    @media(max-width:1023px){
+      .bar{grid-template-columns:1fr auto 1fr;gap:18px}
+      .menu-toggle{display:grid;justify-self:start}
+      .header-spacer{display:block;width:42px;justify-self:end}
+      .nav-group{display:none}
+      .mobile-drawer{position:fixed;inset:calc(84px + env(safe-area-inset-top,0px)) 0 0;z-index:30;display:grid;align-content:start;gap:18px;overflow-y:auto;padding:22px 24px 36px;background:rgba(3,9,15,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease}
+      .mobile-drawer.is-open{opacity:1;visibility:visible;transform:translateY(0)}
+      .mobile-drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+      .mobile-drawer-links a{display:flex;min-height:54px;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.035);font-size:15px}
+      .mobile-drawer-links a:hover{border-color:rgba(0,212,255,.45);color:var(--cy)}
+      .mobile-drawer-links a[aria-current=page]{border-color:rgba(0,212,255,.45);color:#fff}
+    }
+    @media(min-width:1024px) and (max-width:1239px){.bar{gap:28px}}
+    @media(max-width:850px){.courses{grid-template-columns:1fr 1fr}.courses article:last-child{grid-column:1/-1}}
+    @media(max-width:640px){.wrap{width:min(100% - 32px,520px)}.hero{padding:74px 0 54px}.metrics{grid-template-columns:1fr;gap:8px;margin-top:38px}.metric{display:flex;align-items:center;justify-content:space-between;padding:15px 18px}.metric strong{font-size:24px}.metric span{margin:0;text-align:right}section.content{padding:58px 0}.courses{grid-template-columns:1fr}.courses article:last-child{grid-column:auto}.safety{grid-template-columns:1fr}.cta,.foot{align-items:flex-start;flex-direction:column}}
+    @media(max-width:390px){.bar{gap:10px}}
+    @media(prefers-reduced-motion:reduce){.menu-toggle span,.mobile-drawer{transition:none!important}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+<style id="tg-popup-styles">
+#tg-popup{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,5,10,.76);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+#tg-popup.is-visible{opacity:1;visibility:visible}
+#tg-popup .tg-popup-card{position:relative;width:min(100%,480px);padding:36px;border:1px solid rgba(0,212,255,.28);border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#10222d,#050d14);color:#e8f4fa;box-shadow:0 24px 90px rgba(0,0,0,.55);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+#tg-popup-close{position:absolute;top:14px;right:14px;display:flex;width:28px;height:28px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#d8eaf1;font:22px/1 system-ui,sans-serif;line-height:1;cursor:pointer;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+#tg-popup-close:hover{color:#fff;background:rgba(0,212,255,.14);box-shadow:0 0 16px rgba(0,212,255,.24)}
+#tg-popup .tg-popup-kicker{color:#00d4ff;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+#tg-popup h2{margin:12px 0 0;color:#fff;font-size:clamp(25px,5vw,34px);line-height:1.15;letter-spacing:-.03em}
+#tg-popup p{margin:14px 0 24px;color:#b8cbd5;font-size:15px}
+#tg-popup .tg-popup-join{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid #00d4ff;border-radius:999px;background:#00d4ff;color:#03090f;font-size:14px;font-weight:700;text-decoration:none}
+@media(max-width:520px){#tg-popup .tg-popup-card{padding:30px 24px}}
+</style>
+<style>.developer-credit{display:inline-block;margin-left:8px;color:inherit;opacity:.78}.developer-credit a{color:rgba(220,232,238,.72);text-decoration:none;transition:color .2s ease}.developer-credit a:hover{color:#22b8cf}</style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="wrap bar">
+      <nav class="nav-group nav-left" aria-label="Обучение и тренировки">
+        <a href="index.html#about">О нас</a><a href="courses.html" aria-current="page">Курсы</a><a href="tours.html">Туры</a><a href="courses.html#programs">Регулярные тренировки</a>
+      </nav>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
+      <a class="site-brand" href="index.html" aria-label="FREEDIVING INTERNATIONAL — главная">
+        <img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo">
+      </a>
+      <nav class="nav-group nav-right" aria-label="Компания и магазин">
+        <a href="index.html#partners">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="index.html#shop">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a>
+      </nav>
+      <span class="header-spacer" aria-hidden="true"></span>
+      <nav class="mobile-drawer" id="site-menu" aria-label="Мобильная навигация">
+        <div class="mobile-drawer-links">
+          <a href="index.html#about">О нас</a><a href="courses.html" aria-current="page">Курсы</a><a href="tours.html">Туры</a><a href="courses.html#programs">Регулярные тренировки</a>
+          <a href="index.html#partners">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="index.html#shop">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap hero-content">
+        <p class="mono eyebrow">ОБУЧЕНИЕ · MOLCHANOVS + AIDA</p>
+        <h1>Ваш путь под воду — <span>в своём темпе</span></h1>
+        <p class="lead">От первых спокойных задержек дыхания до уверенной работы на глубине. Небольшие группы, сертифицированные инструкторы и безопасность на каждом занятии.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#programs">Выбрать курс</a>
+          <a class="btn btn-secondary" href="tours.html">Посмотреть туры</a>
+        </div>
+        <div class="metrics" aria-label="Формат обучения">
+          <div class="metric"><strong>до 4</strong><span>учеников на тренера</span></div>
+          <div class="metric"><strong>30 / 42 м</strong><span>глубокие бассейны</span></div>
+          <div class="metric"><strong>2 системы</strong><span>Molchanovs и AIDA</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="content" id="programs">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="mono eyebrow">ПРОГРАММЫ</p>
+          <h2>Выберите свою глубину</h2>
+          <p>Программы подходят для разных уровней подготовки. Инструктор поможет выбрать формат и темп занятий.</p>
+        </div>
+        <div class="courses">
+          <article class="card">
+            <div class="cover"><span class="mono">01 · ПЕРВЫЙ ШАГ</span></div>
+            <div class="card-body">
+              <p class="mono">BASIC FREEDIVER</p>
+              <h3>Базовый курс</h3>
+              <p>Освойте дыхательные практики, расслабление и основы безопасных погружений в бассейне.</p>
+              <div class="facts"><span>3 занятия и теория</span><span>Первые погружения до 20 м</span><span>Подходит новичкам</span></div>
+              <div class="price"><div><small>Стоимость курса</small><strong>290 €</strong></div><a class="btn btn-secondary" href="index.html#contacts">Подробнее</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="cover"><span class="mono">02 · ТЕХНИКА</span></div>
+            <div class="card-body">
+              <p class="mono">ADVANCED FREEDIVER</p>
+              <h3>Продвинутый курс</h3>
+              <p>Развивайте технику, эквализацию и уверенность в глубоких тренировках.</p>
+              <div class="facts"><span>Для тех, кто уже проходил курс</span><span>Работа на глубине до 30 м</span><span>Бассейн или океанский тур</span></div>
+              <div class="price"><div><small>Стоимость курса</small><strong>420 €</strong></div><a class="btn btn-secondary" href="index.html#contacts">Подробнее</a></div>
+            </div>
+          </article>
+          <article class="card">
+            <div class="cover deep"><span class="mono">03 · ГЛУБИНА</span></div>
+            <div class="card-body">
+              <p class="mono">DEEP POOL INTENSIVE</p>
+              <h3>Интенсив 42 м</h3>
+              <p>Сфокусированный блок тренировок для подготовленных фридайверов с инструктором и страховкой.</p>
+              <div class="facts"><span>Глубокий бассейн</span><span>Рабочий диапазон 30–42 м</span><span>Для опытных спортсменов</span></div>
+              <div class="price"><div><small>Стоимость курса</small><strong>560 €</strong></div><a class="btn btn-secondary" href="index.html#contacts">Подробнее</a></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="content" style="padding-top:0">
+      <div class="wrap panel safety">
+        <div>
+          <p class="mono eyebrow">БЕЗОПАСНОСТЬ ПРЕЖДЕ ВСЕГО</p>
+          <h2>Спокойствие — часть техники</h2>
+          <p>Мы не гонимся за цифрами. Каждый этап начинается с оценки готовности, а тренер подбирает нагрузку под ваш опыт и самочувствие.</p>
+        </div>
+        <div class="safety-list">
+          <div class="safety-item"><strong>Никогда не ныряем в одиночку</strong><span>Партнёр и инструктор сопровождают каждое погружение.</span></div>
+          <div class="safety-item"><strong>Небольшие учебные группы</strong><span>Тренер успевает уделить внимание каждому ученику.</span></div>
+          <div class="safety-item"><strong>Постепенный прогресс</strong><span>Сначала контроль дыхания и тела, затем — глубина.</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="content" style="padding-top:0">
+      <div class="wrap cta">
+        <div><h2>Не знаете, с чего начать?</h2><p>Расскажите о своём опыте — поможем подобрать программу.</p></div>
+        <a class="btn btn-primary" href="index.html#contacts">Связаться с нами</a>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap foot"><a href="index.html" aria-label="FREEDIVING INTERNATIONAL — главная">  <img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a><span>© FREEDIVING INTERNATIONAL <span class="developer-credit">· Разработка сайта — Данила · Telegram: <a href="https://t.me/DG8879" target="_blank" rel="noopener noreferrer">@DG8879</a></span></span><span><a href="courses.html">Курсы</a> · <a href="tours.html">Туры</a></span></div></footer>
+  <script>
+    const menuToggle = document.querySelector("#menu-toggle");
+    const mobileMenu = document.querySelector("#site-menu");
+    function setMenuOpen(open) {
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Закрыть меню" : "Открыть меню");
+      mobileMenu.classList.toggle("is-open", open);
+      document.body.classList.toggle("menu-open", open);
+    }
+    menuToggle.addEventListener("click", () => setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true"));
+    mobileMenu.addEventListener("click", event => {
+      if (event.target.closest("a")) setMenuOpen(false);
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setMenuOpen(false);
+    });
+    window.addEventListener("resize", () => {
+      if (window.innerWidth >= 1024) setMenuOpen(false);
+    });
+  </script>
+<div id="tg-popup" role="dialog" aria-modal="true" aria-labelledby="tg-popup-title" aria-hidden="true"><div class="tg-popup-card"><button id="tg-popup-close" type="button" aria-label="Закрыть">×</button><span class="tg-popup-kicker">FREEDIVING INTERNATIONAL</span><h2 id="tg-popup-title">Будьте в курсе наших выездов</h2><p>Присоединяйтесь к нашему Telegram-каналу Freediving International School — анонсы выездов, разборы техники и закрытые материалы</p><a class="tg-popup-join" id="tg-popup-join" href="https://t.me/FreedivingInternationalSchool" target="_blank" rel="noopener">Вступить в группу</a></div></div>
+<script id="tg-popup-script">
+(()=>{const popup=document.getElementById("tg-popup"),close=document.getElementById("tg-popup-close"),join=document.getElementById("tg-popup-join");if(!popup||!close||!join)return;const nextKey="tgNextShowTime",joinedKey="tgJoinedThisSession",sessionKey="tgPopupSessionStarted",initialDelay=300000,repeatDelay=600000;let timer;if(!sessionStorage.getItem(sessionKey)){sessionStorage.setItem(sessionKey,String(Date.now()));localStorage.setItem(nextKey,String(Date.now()+initialDelay))}function schedule(){if(sessionStorage.getItem(joinedKey))return;const next=Number(localStorage.getItem(nextKey));timer=window.setTimeout(()=>{if(sessionStorage.getItem(joinedKey))return;popup.classList.add("is-visible");popup.setAttribute("aria-hidden","false")},Math.max(0,next-Date.now()))}function hide(){popup.classList.remove("is-visible");popup.setAttribute("aria-hidden","true");localStorage.setItem(nextKey,String(Date.now()+repeatDelay));schedule()}close.addEventListener("click",hide);join.addEventListener("click",()=>{sessionStorage.setItem(joinedKey,"1");localStorage.removeItem(nextKey);window.clearTimeout(timer)});schedule()})();
+</script>
+  <script src="site-public.js" defer></script>
+</body>
+</html>
+
+
+
+
+

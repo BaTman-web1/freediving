@@ -1,0 +1,420 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03090F">
+  <title>Фридайвинг в бассейне A30 — FREEDIVING INTERNATIONAL</title>
+  <meta name="description" content="Трёхдневный фридайвинг-интенсив в бассейне A30 под Санкт-Петербургом: глубина до 30 метров, тёплая вода и тренировки с инструкторами.">
+  <style>
+    :root{--bg:#03090F;--cy:#00D4FF;--tx:#E8F4FA;--mut:#91A9B8;--line:rgba(255,255,255,.1);--header-h:82px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:146px}
+    body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{color:inherit}
+    img{display:block;max-width:100%}
+    h1,h2,h3,h4,p{margin:0}
+    h1,h2,h3{line-height:1.12;letter-spacing:-.035em}
+    .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .mono{font:11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.08em}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    .hdr{position:fixed;inset:0 0 auto;z-index:50;height:82px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(3,9,15,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    .header-grid{display:grid;width:min(1360px,100%);min-height:54px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:56px;margin:auto}
+    .nav-group{display:flex;align-items:center;gap:28px;color:#fff;font-size:16px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+    .nav-left{justify-content:flex-end}.nav-right{justify-content:flex-start}
+    .nav-group a{transition:color .2s}.nav-group a:hover{color:var(--cy)}
+    .site-brand{display:grid;justify-items:center}
+    .header-logo{display:block;height:64px;width:auto;object-fit:contain;filter:brightness(1.1)}
+    .menu-toggle{display:none;width:42px;height:42px;place-content:center;gap:5px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.04);cursor:pointer}
+    .menu-toggle span{display:block;width:17px;height:1.5px;background:currentColor}
+    .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+    .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+    .header-spacer,.mobile-drawer{display:none}
+    body.menu-open{overflow:hidden}
+
+    .btn{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{border-color:var(--cy);background:var(--cy);color:#03090F;box-shadow:0 0 28px rgba(0,212,255,.2)}
+    .btn-secondary{background:rgba(255,255,255,.045)}
+    .tour-hero{position:relative;display:flex;min-height:94svh;flex-direction:column;justify-content:center;align-items:stretch;overflow:hidden;padding:84px 0 40px;background:#062536}
+    .tour-hero:before{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,15,.12) 8%,rgba(3,9,15,.08) 40%,rgba(3,9,15,.86) 100%),linear-gradient(90deg,rgba(3,9,15,.86) 0%,rgba(3,9,15,.48) 60%,rgba(3,9,15,.18) 100%),url("image/а30бассейн.jpg") center/cover no-repeat;content:""}
+    .hero-content{position:relative;z-index:1;display:flex;width:100%;max-width:1200px;flex-direction:column;justify-content:center;align-items:flex-start;margin:0 auto;padding:0 32px;text-align:left}
+    .hero-title{max-width:920px;color:#fff;font-size:64px;font-weight:700;line-height:1.06}
+    .hero-lead{max-width:760px;margin-top:22px;color:rgba(255,255,255,.9);font-size:19px;line-height:1.5}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-actions .btn{padding:16px 32px;font-size:16px;font-weight:600}
+    .hero-telegram{display:inline-block;margin-top:18px;color:var(--cy);font-size:15px;font-weight:600}
+    .hero-telegram:hover{color:#8cecff}
+    .stats{padding:38px 0 46px;border-bottom:1px solid var(--line)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+    .stat strong{display:block;color:var(--cy);font-size:clamp(27px,4vw,40px);font-weight:700;line-height:1.1}
+    .stat span{display:block;max-width:220px;margin-top:8px;color:var(--mut);font-size:13px}
+    .training-section{padding:76px 0}
+    .training-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(28px,6vw,74px)}
+    .section-kicker{color:var(--cy)}
+    .training-copy h2{max-width:600px;margin-top:10px;font-size:clamp(34px,5vw,50px);font-weight:700}
+    .training-copy>p{margin-top:16px;color:#bdcdd5}
+    .training-points{display:grid;gap:11px;margin:22px 0 0;padding:0;list-style:none}
+    .training-points li{position:relative;padding-left:23px;color:#d4e4eb;font-size:14px}
+    .training-points li:before{position:absolute;left:0;color:var(--cy);content:"✦"}
+    .training-gallery{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:150px 150px;gap:10px;margin-top:26px}
+    .training-photo{overflow:hidden;border:1px solid rgba(0,212,255,.18);border-radius:15px;background:#071722}
+    .training-photo:first-child{grid-row:span 2}
+    .training-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+    .training-photo:hover img{transform:scale(1.04)}
+    .why-section,.three-days-section,.location-section,.cost-section{padding:76px 0}
+    .why-layout,.location-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);align-items:center;gap:clamp(28px,6vw,74px)}
+    .why-copy h2,.three-days-heading h2,.location-copy h2{margin-top:10px;font-size:clamp(34px,5vw,50px);font-weight:700}
+    .why-lead{max-width:620px;margin-top:16px;color:#bdcdd5}
+    .depth-list{display:grid;gap:18px;margin-top:28px}
+    .depth-item{display:grid;gap:8px}
+    .depth-name{display:flex;justify-content:space-between;gap:12px;color:#d8e6eb;font-size:14px;font-weight:650}
+    .depth-name strong{color:var(--cy)}
+    .depth-bar{position:relative;height:10px;overflow:hidden;border-radius:999px;background:rgba(255,255,255,.09)}
+    .depth-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,rgba(0,212,255,.42),var(--cy));box-shadow:0 0 18px rgba(0,212,255,.22)}
+    .params-table{display:grid;margin-top:28px;border-top:1px solid rgba(255,255,255,.11)}
+    .param-row{display:grid;grid-template-columns:minmax(120px,.38fr) minmax(0,1fr);gap:18px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.11)}
+    .param-row span:first-child{color:#8cecff;font-size:13px;font-weight:700}
+    .param-row span:last-child{color:#d4e4eb;font-size:14px}
+    .a30-photo-card{position:relative;overflow:hidden;border:1px solid rgba(0,212,255,.22);border-radius:24px;background:#071722}
+    .a30-photo-card>img{width:100%;height:520px;object-fit:cover}
+    .a30-thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+    .a30-thumb{overflow:hidden;height:78px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:#071722;cursor:pointer}
+    .a30-thumb.is-active{border-color:var(--cy);box-shadow:0 0 18px rgba(0,212,255,.16)}
+    .a30-thumb img{width:100%;height:100%;object-fit:cover}
+    .three-days-heading{text-align:center}
+    .three-days-heading p:last-child{max-width:690px;margin:14px auto 0;color:#bdcdd5}
+    .day-bars{display:grid;gap:12px;margin-top:34px}
+    .day-bar{display:grid;grid-template-columns:78px minmax(0,1fr);align-items:center;gap:12px}
+    .day-name{color:#dce9ef;font-size:14px;font-weight:700}
+    .day-track{display:grid;grid-template-columns:40% 60%;height:58px;overflow:hidden;border:1px solid rgba(255,255,255,.11);border-radius:999px}
+    .day-dry,.day-depth{display:flex;align-items:center;justify-content:center;text-align:center;font-size:14px;font-weight:700}
+    .day-dry{background:rgba(255,255,255,.055);color:#d8e6eb}
+    .day-depth{background:linear-gradient(90deg,#00b7d9,var(--cy));color:#03090F}
+    .three-days-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.65fr);align-items:center;gap:clamp(28px,6vw,74px);margin-top:38px}
+    .check-list{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}
+    .check-list li{position:relative;padding-left:28px;color:#d7e5eb}
+    .check-list li:before{position:absolute;left:0;color:var(--cy);font-weight:800;content:"✓"}
+    .three-days-accent{padding:28px;border-left:2px solid var(--cy);color:#fff;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.15}
+    .location-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+    .location-stat{padding:18px;border-top:1px solid rgba(0,212,255,.34)}
+    .location-stat strong{display:block;color:var(--cy);font-size:clamp(26px,4vw,38px)}
+    .location-stat span{display:block;margin-top:6px;color:#b9cbd5;font-size:13px}
+    .location-address{margin-top:8px;color:#eef7fa;font-size:17px;font-weight:650}
+    .maps-link{display:inline-block;margin-top:14px;color:var(--cy);font-size:14px;font-weight:700}
+    .travel-options{display:grid;gap:10px;margin-top:22px}
+    .travel-option{padding:14px 16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.025)}
+    .travel-option strong{display:block;color:#8cecff;font-size:13px}
+    .travel-option span{display:block;margin-top:4px;color:#c1d2db;font-size:13px}
+    .location-photo-card{overflow:hidden;border:1px solid rgba(0,212,255,.22);border-radius:24px;background:#071722}
+    .location-photo-card img{width:100%;height:520px;object-fit:cover}
+    .location-photo-label{padding:16px 18px;border-top:1px solid rgba(255,255,255,.08)}
+    .location-photo-label strong{display:block;color:#fff;font-size:15px}
+    .location-photo-label span{display:block;margin-top:4px;color:var(--mut);font-size:13px}
+    .cost-layout{max-width:820px;margin:32px auto 0}
+    .price-card{padding:clamp(24px,4vw,40px);border:1px solid rgba(0,212,255,.3);border-radius:24px;background:radial-gradient(ellipse at 50% 0,rgba(0,212,255,.12),transparent 42%),linear-gradient(145deg,rgba(10,31,44,.97),rgba(5,15,23,.97));box-shadow:0 20px 70px rgba(0,212,255,.08)}
+    .price-card .mono{color:var(--cy)}
+    .price-card h3{margin-top:11px;font-size:clamp(25px,3vw,32px);font-weight:700}
+    .price-amount{margin-top:22px;color:var(--cy);font-size:clamp(42px,6vw,56px);font-weight:750;line-height:1}
+    .price-dates{margin-top:12px;color:#c1d2db;font-size:14px}
+    .included{display:grid;gap:13px;margin:25px 0 0;padding:23px 0 0;border-top:1px solid rgba(255,255,255,.12);list-style:none}
+    .included li{position:relative;padding-left:26px;color:#d7e5eb;font-size:14px;line-height:1.5}
+    .included li:before{position:absolute;left:0;color:var(--cy);font-weight:800;content:"✓"}
+    .price-cta{width:100%;margin-top:28px;min-height:56px}
+    .coach-section{padding:72px 0}
+    .coach-heading{max-width:820px;margin:0 auto 30px;text-align:center}
+    .coach-heading h2{font-size:44px;font-weight:700}
+    .coach-heading p{margin-top:9px;color:#8cecff;font-size:14px}
+    .coach-grid{display:grid;width:min(100%,820px);grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:0 auto}
+    .coach-card{display:flex;flex-direction:column}
+    .coach-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:16px}
+    .coach-metric{margin-top:18px;color:var(--cy);font-size:38px;font-weight:700;line-height:1}
+    .coach-metric-spacer{height:38px;margin-top:18px}
+    .coach-description{margin-top:8px;color:var(--mut);font-size:13px}
+    .coach-name{margin-top:auto;padding-top:12px;font-size:18px;font-weight:700}
+    .faq-section{padding:70px 0}
+    .faq-inner{width:min(100%,880px);margin:0 auto}
+    .section-heading{max-width:700px;margin:0 auto 25px;text-align:center}
+    .section-heading .mono{color:var(--cy)}
+    .section-heading h2{margin-top:9px;font-size:clamp(32px,5vw,44px);font-weight:700}
+    .faq-list{border-top:1px solid var(--line)}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-question{display:flex;width:100%;min-height:70px;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border:0;background:none;color:#fff;text-align:left;font-size:17px;font-weight:600;cursor:pointer;list-style:none}
+    .faq-question::-webkit-details-marker{display:none}
+    .faq-icon{flex:none;color:var(--cy);font-size:25px;transition:transform .25s}
+    .faq-item[open] .faq-icon{transform:rotate(45deg)}
+    .faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s,opacity .2s}
+    .faq-item[open] .faq-answer{grid-template-rows:1fr;opacity:1}
+    .faq-answer-inner{overflow:hidden}
+    .faq-answer-inner{overflow:hidden}
+    .faq-answer p{padding:0 40px 20px 0;color:var(--mut);font-size:14px}
+    .request-section{padding:30px 0 88px}
+    .request-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,70px);padding:clamp(24px,5vw,52px);border:1px solid rgba(0,212,255,.18);border-radius:26px;background:radial-gradient(ellipse at 0 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#0b1c28,#06111a)}
+    .request-copy{align-self:center}
+    .request-copy .mono{color:var(--cy)}
+    .request-copy h2{margin-top:12px;font-size:clamp(34px,4.7vw,52px)}
+    .request-copy p:last-child{max-width:360px;margin-top:14px;color:var(--mut)}
+    .request-form{display:grid;gap:14px}
+    .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .field{display:grid;gap:7px}
+    .field label{color:#c4d7e0;font-size:13px;font-weight:600}
+    .field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.04);color:var(--tx);outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,212,255,.12)}
+    .field .invalid{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.12)!important}
+    .contact-error{color:#ff7373;font-size:12px}
+    .form-note{min-height:18px;color:#9cecff;font-size:13px}
+    .request-form .btn{width:100%;border:0}
+    .site-footer{border-top:1px solid rgba(255,255,255,.1);background:#02070C;padding:56px 20px 22px}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 28px;width:min(100%,1160px);margin:0 auto}
+    .footer-brand{display:inline-flex}
+    .footer-brand .header-logo{height:54px;width:auto}
+    .footer-description{max-width:270px;margin-top:14px;color:var(--mut);font-size:14px}
+    .footer-socials{display:flex;gap:10px;margin-top:18px}
+    .footer-social{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:50%;color:#d5e5eb}
+    .footer-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+    .footer-title{margin:0 0 16px;font-size:13px}
+    .footer-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .footer-list li,.footer-list a{color:var(--mut);font-size:14px}
+    .footer-list a:hover{color:var(--cy)}
+    .footer-contact-label{display:block;color:#8da3af;font-size:12px}
+    .footer-contact-value{color:#e6f0f4!important}
+    .footer-bottom{width:min(100%,1160px);margin:42px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+    @media(max-width:1023px){.header-grid{grid-template-columns:1fr auto 1fr;gap:18px}.menu-toggle{display:grid;justify-self:start}.header-spacer{display:block;width:42px}.nav-group{display:none}.mobile-drawer{position:fixed;inset:82px 0 0;z-index:49;display:grid;align-content:start;gap:18px;overflow-y:auto;padding:22px 24px;background:rgba(3,9,15,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .22s,transform .22s,visibility .22s}.mobile-drawer.is-open{opacity:1;visibility:visible;transform:translateY(0)}.mobile-drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mobile-drawer-links a{display:flex;min-height:54px;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.035);font-size:15px}}
+    @media(max-width:767px){.tour-hero{min-height:88svh;padding:84px 0 40px}.hero-content{padding-inline:24px}.hero-title{font-size:38px}.hero-actions .btn{padding:14px 22px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.training-section{padding:56px 0}.training-layout,.request-card{grid-template-columns:1fr}.training-gallery{grid-template-rows:130px 130px}.coach-grid{grid-template-columns:1fr;max-width:460px}.faq-section{padding:54px 0}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,520px)}.hdr{padding-inline:16px}.header-grid{gap:10px}.hero-title{font-size:38px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .btn{width:100%}.training-gallery{grid-template-columns:1fr 1fr;grid-template-rows:170px 125px}.training-photo:first-child{grid-column:1/-1;grid-row:auto}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.training-photo img,.mobile-drawer{transition:none}}
+    @media(max-width:1023px){.mobile-drawer{position:fixed;top:var(--header-h);right:0;bottom:0;left:0;z-index:999;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:20px;background:#03090F}.mobile-drawer-links{display:grid;width:min(100%,520px);grid-template-columns:1fr;gap:8px;margin:0 auto}.mobile-drawer-links a{justify-content:center;text-align:center}}
+    @media(max-width:768px){.tour-hero{min-height:auto;padding:calc(var(--header-h) + 24px) 0 40px;flex-direction:column}.why-section,.three-days-section,.location-section,.cost-section{padding:54px 0}.why-layout,.location-layout,.three-days-grid{grid-template-columns:1fr}.a30-photo-card>img,.location-photo-card img{height:420px}.location-stats{grid-template-columns:1fr}.day-bar{grid-template-columns:68px minmax(0,1fr)}.day-track{height:52px}.param-row{grid-template-columns:110px minmax(0,1fr)}}
+  </style>
+<style id="tg-popup-styles">
+#tg-popup{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,5,10,.76);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+#tg-popup.is-visible{opacity:1;visibility:visible}
+#tg-popup .tg-popup-card{position:relative;width:min(100%,480px);padding:36px;border:1px solid rgba(0,212,255,.28);border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#10222d,#050d14);color:#e8f4fa;box-shadow:0 24px 90px rgba(0,0,0,.55);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+#tg-popup-close{position:absolute;top:14px;right:14px;display:flex;width:28px;height:28px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#d8eaf1;font:22px/1 system-ui,sans-serif;line-height:1;cursor:pointer;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+#tg-popup-close:hover{color:#fff;background:rgba(0,212,255,.14);box-shadow:0 0 16px rgba(0,212,255,.24)}
+#tg-popup .tg-popup-kicker{color:#00d4ff;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+#tg-popup h2{margin:12px 0 0;color:#fff;font-size:clamp(25px,5vw,34px);line-height:1.15;letter-spacing:-.03em}
+#tg-popup p{margin:14px 0 24px;color:#b8cbd5;font-size:15px}
+#tg-popup .tg-popup-join{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid #00d4ff;border-radius:999px;background:#00d4ff;color:#03090f;font-size:14px;font-weight:700;text-decoration:none}
+@media(max-width:520px){#tg-popup .tg-popup-card{padding:30px 24px}}
+</style>
+<style>.developer-credit{display:inline-block;margin-left:8px;color:inherit;opacity:.78}.developer-credit a{color:rgba(220,232,238,.72);text-decoration:none;transition:color .2s ease}.developer-credit a:hover{color:#22b8cf}</style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="header-grid">
+      <nav class="nav-group nav-left" aria-label="Обучение и тренировки"><a href="index.html#coaches">О нас</a><a href="soon.html">Курсы</a><a href="index.html#destinations">Туры</a><a href="soon.html">Регулярные тренировки</a></nav>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
+      <a class="site-brand" href="index.html" aria-label="FREEDIVING INTERNATIONAL — главная"><img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a>
+      <nav class="nav-group nav-right" aria-label="Компания и магазин"><a href="soon.html">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="soon.html">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a></nav>
+      <span class="header-spacer" aria-hidden="true"></span>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="site-menu" aria-label="Мобильная навигация"><div class="mobile-drawer-links"><a href="index.html#coaches">О нас</a><a href="soon.html">Курсы</a><a href="index.html#destinations">Туры</a><a href="soon.html">Регулярные тренировки</a><a href="soon.html">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="soon.html">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a></div></nav>
+
+  <main>
+    <section class="tour-hero" aria-labelledby="tour-title">
+      <div class="hero-content">
+        <h1 class="hero-title" id="tour-title">A30 — самый глубокий бассейн России</h1>
+        <p class="hero-lead">Три тренировки по 2,5 часа (1 час сухой части и 1,5 часа на глубине) в 20 км от Санкт-Петербурга и 45 км от аэропорта Пулково. Вода +28 °C, трёхуровневая чаша, глубина до 30 м, без волн, ветра, термоклина и течений.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#request">Записаться на выезд</a></div>
+        <a class="hero-telegram" href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Напишите нам в Telegram →</a>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Ключевые цифры выезда">
+      <div class="wrap stats-grid">
+        <div class="stat"><strong>30 м</strong><span>глубина трёхуровневой чаши</span></div>
+        <div class="stat"><strong>+28 °C</strong><span>температура воды круглый год</span></div>
+        <div class="stat"><strong>3 дня</strong><span>тренировок по 2,5 часа</span></div>
+        <div class="stat"><strong>20 км</strong><span>от Санкт-Петербурга</span></div>
+      </div>
+    </section>
+
+    <section class="why-section" id="why-a30" aria-labelledby="why-a30-title">
+      <div class="wrap why-layout">
+        <div class="why-copy">
+          <p class="mono section-kicker">ГЛУБИНА РЯДОМ С ГОРОДОМ</p>
+          <h2 id="why-a30-title">Почему А30</h2>
+          <p class="why-lead">Глубину в России обычно ищут летом и далеко. А30 — в двадцати километрах от Петербурга и работает зимой: тёплая вода, трёхуровневая чаша и до тридцати метров вниз.</p>
+          <div class="depth-list" aria-label="Уровни чаши бассейна">
+            <div class="depth-item"><div class="depth-name"><span>Шахматная доска</span><strong>6,5 м</strong></div><div class="depth-bar"><div class="depth-fill" style="width:21.7%"></div></div></div>
+            <div class="depth-item"><div class="depth-name"><span>Затонувший город</span><strong>1,2–10 м</strong></div><div class="depth-bar"><div class="depth-fill" style="width:33.3%"></div></div></div>
+            <div class="depth-item"><div class="depth-name"><span>Глубоководная шахта</span><strong>10–30 м</strong></div><div class="depth-bar"><div class="depth-fill" style="width:100%"></div></div></div>
+          </div>
+          <div class="params-table" aria-label="Параметры бассейна">
+            <div class="param-row"><span>Вода</span><span>28 °C</span></div>
+            <div class="param-row"><span>Объём</span><span>2500 м³</span></div>
+            <div class="param-row"><span>Волны и ветер</span><span>нет — идеальные условия для обучения</span></div>
+            <div class="param-row"><span>Безопасность</span><span>спасатели на бортике постоянно</span></div>
+            <div class="param-row"><span>Снаряжение</span><span>всё необходимое на месте</span></div>
+            <div class="param-row"><span>Для съёмки</span><span>декорации для фото и видео</span></div>
+          </div>
+        </div>
+        <div>
+          <figure class="a30-photo-card"><img id="a30-why-photo" src="image/а30страница1.jpg" alt="Шахта бассейна A30" loading="lazy" decoding="async"></figure>
+          <div class="a30-thumbs" aria-label="Фото бассейна A30">
+            <button class="a30-thumb is-active" type="button" data-photo="image/а30страница1.jpg" aria-label="Показать шахту бассейна A30"><img src="image/а30страница1.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="a30-thumb" type="button" data-photo="image/а30страница2.jpg" aria-label="Показать второе фото бассейна A30"><img src="image/а30страница2.jpg" alt="" loading="lazy" decoding="async"></button>
+            <button class="a30-thumb" type="button" data-photo="image/а30страница4.jpg" aria-label="Показать четвёртое фото бассейна A30"><img src="image/а30страница4.jpg" alt="" loading="lazy" decoding="async"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="three-days-section" id="three-days" aria-labelledby="three-days-title">
+      <div class="wrap">
+        <div class="three-days-heading"><p class="mono section-kicker">ПРОГРАММА ИНТЕНСИВА</p><h2 id="three-days-title">Три дня, три тренировки</h2><p>Каждая тренировка — 2,5 часа: сначала час сухой части, потом полтора часа на глубине. Точное время по дням пришлём после заявки.</p></div>
+        <div class="day-bars" aria-label="Расписание тренировки">
+          <div class="day-bar"><span class="day-name">День 1</span><div class="day-track"><div class="day-dry">Сухая · 1 ч</div><div class="day-depth">Глубина · 1,5 ч</div></div></div>
+          <div class="day-bar"><span class="day-name">День 2</span><div class="day-track"><div class="day-dry">Сухая · 1 ч</div><div class="day-depth">Глубина · 1,5 ч</div></div></div>
+          <div class="day-bar"><span class="day-name">День 3</span><div class="day-track"><div class="day-dry">Сухая · 1 ч</div><div class="day-depth">Глубина · 1,5 ч</div></div></div>
+        </div>
+        <div class="three-days-grid">
+          <div><p class="mono section-kicker">ТЕХНИКА И РАЗБОР</p><h3 style="margin-top:10px;font-size:28px">Что разбираем</h3><ul class="check-list"><li>Технику продувки</li><li>Технику нырков</li><li>Видеосъёмку ваших погружений</li><li>Сдачу нормативов Molchanovs W1, W2 или W3 — по желанию</li></ul></div>
+          <div class="three-days-accent">А между тренировками — прогулки по Петербургу.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="location-section" id="location" aria-labelledby="location-title">
+      <div class="wrap">
+        <p class="mono section-kicker">ЛОКАЦИЯ И ТРАНСФЕР</p>
+        <h2 id="location-title" style="margin-top:10px;font-size:clamp(34px,5vw,50px)">Где это</h2>
+        <div class="location-stats"><div class="location-stat"><strong>20 км</strong><span>от Санкт-Петербурга</span></div><div class="location-stat"><strong>45 км</strong><span>от аэропорта Пулково</span></div><div class="location-stat"><strong>1–1,5 часа</strong><span>на машине</span></div></div>
+        <div class="location-layout">
+          <div class="location-copy">
+            <p class="mono section-kicker">АДРЕС БАССЕЙНА</p>
+            <p class="location-address">Ленинградская область, Всеволожский район, д. Кальтино, 130</p>
+            <a class="maps-link" href="https://yandex.ru/maps/?text=59.994810,30.678195" target="_blank" rel="noopener">Открыть в Яндекс Картах →</a>
+            <div class="travel-options" aria-label="Как добраться">
+              <div class="travel-option"><strong>На машине</strong><span>Координаты 59.994810, 30.678195</span></div>
+              <div class="travel-option"><strong>Трансфер бассейна</strong><span>Микроавтобус на 14 мест от КДЦ «Южный», Всеволожск, Московская, 6 и обратно</span></div>
+              <div class="travel-option"><strong>Из аэропорта</strong><span>Пулково в 45 км — это 1–1,5 часа на машине</span></div>
+            </div>
+          </div>
+          <figure class="location-photo-card"><img src="image/а30страница4.jpg" alt="Бассейн A30 и глубокая шахта" loading="lazy" decoding="async"><figcaption class="location-photo-label"><strong>A30 · Ленинградская область</strong><span>Трёхуровневая чаша до 30 м</span></figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="coach-section" id="coaches" aria-labelledby="coach-title">
+      <div class="wrap">
+        <div class="coach-heading"><h2 id="coach-title">Инструкторы выезда</h2><p>Тренеры, которые ныряют сами</p></div>
+        <div class="coach-grid">
+          <article class="coach-card"><img src="image/Father.png" alt="Фархад Гусейнов" loading="lazy" decoding="async"><div class="coach-metric">92 м в глубину · 206 м в длину</div><p class="coach-description">Инструктор Molchanovs W3I и CMAS. Действующий спортсмен, призёр международных и всероссийских глубинных и бассейновых соревнований.</p><h3 class="coach-name">Фархад Гусейнов</h3></article>
+          <article class="coach-card"><img src="image/Mother.jpg" alt="Анна Гусейнова" loading="lazy" decoding="async"><div class="coach-metric">52 м в глубину · 127 м в длину</div><p class="coach-description">Инструктор по фридайвингу. Действующая спортсменка, призёр всероссийских глубинных и бассейновых соревнований.</p><h3 class="coach-name">Анна Гусейнова</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cost-section" id="cost" aria-labelledby="cost-title">
+      <div class="wrap cost-layout">
+        <article class="price-card">
+          <p class="mono">ИНТЕНСИВ · ГРУППА ДО 12 ЧЕЛОВЕК</p>
+          <h3 id="cost-title">Интенсив в бассейне A30</h3>
+          <p class="price-amount">43 000 ₽</p>
+          <p class="price-dates">Даты: 8–10 января 2027</p>
+          <ul class="included">
+            <li>Проход в бассейн A30</li>
+            <li>3 дня тренировок: техника продувки и нырков (1 час суши + 1,5 часа воды ежедневно)</li>
+            <li>Необходимое оборудование и подводная видеосъёмка</li>
+            <li>Возможность сдать нормативы Molchanovs W1 / W2 / W3 (сертификация оплачивается отдельно)</li>
+          </ul>
+          <a class="btn btn-primary price-cta" href="#request">Записаться на выезд в A30</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="wrap faq-inner">
+        <div class="section-heading"><p class="mono">ПЕРЕД ТРЕНИРОВКОЙ</p><h2>Частые вопросы об A30</h2></div>
+        <div class="faq-list">
+          <details class="faq-item"><summary class="faq-question">Нужна ли медицинская справка?<span class="faq-icon">+</span></summary><div class="faq-answer"><div class="faq-answer-inner"><p>Требования к допуску могут зависеть от правил бассейна и формата занятия. Перед выездом уточним актуальные документы и медицинские ограничения у организаторов A30.</p></div></div></details>
+          <details class="faq-item"><summary class="faq-question">Какое снаряжение брать с собой?<span class="faq-icon">+</span></summary><div class="faq-answer"><div class="faq-answer-inner"><p>Возьмите купальник или плавки, полотенце и личную маску, если она у вас есть. Необходимое оборудование для тренировок и видеосъёмки включено; подробный список пришлём перед выездом.</p></div></div></details>
+          <details class="faq-item"><summary class="faq-question">Как добраться от Санкт-Петербурга?<span class="faq-icon">+</span></summary><div class="faq-answer"><div class="faq-answer-inner"><p>Бассейн находится примерно в 20 км от Санкт-Петербурга и в 45 км от аэропорта Пулково. Точный адрес, варианты трансфера и время сбора сообщим участникам перед поездкой.</p></div></div></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="request-section" id="request">
+      <div class="wrap">
+        <div class="request-card">
+          <div class="request-copy"><p class="mono">САНКТ-ПЕТЕРБУРГ · БАССЕЙН A30</p><h2>Записаться в бассейн A30</h2><p>Оставьте контакты и расскажите о своём опыте — команда поможет с датами и подготовкой к выезду.</p></div>
+          <form class="request-form" id="request-form" novalidate>
+            <input type="hidden" name="destination" value="A30">
+            <div class="form-row">
+              <div class="field"><label for="request-name">Имя</label><input id="request-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+              <div class="field"><label for="request-contact">Телефон или Telegram</label><input id="request-contact" name="contact" autocomplete="tel" placeholder="+7 982 552-22-55 или ваш Telegram" aria-describedby="request-contact-error" aria-invalid="false" required><span class="contact-error" id="request-contact-error" hidden>Введите корректный номер телефона или ник в Telegram</span></div>
+            </div>
+            <div class="field"><label for="request-comment">Комментарий</label><textarea id="request-comment" name="comment" placeholder="Желаемые даты, уровень подготовки или вопрос"></textarea></div>
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+            <p class="form-note" id="form-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><a class="footer-brand" href="index.html" aria-label="Главная"><img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a><p class="footer-description">Профессиональная школа фридайвинга. Экспедиции и курсы по всему миру с 2018 года.</p><div class="footer-socials"><a class="footer-social" href="https://t.me/FreedivingInternational" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.8-7.1L3 10.5 21 3Z"/><path d="m9.7 13.9 5-5"/></svg></a><a class="footer-social" href="https://youtube.com/@freedivinginternational?si=vSR8GmRDaplcf1Ar" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z"/><path d="m9.5 15.5 6-3.5-6-3.5z"/></svg></a><a class="footer-social" href="https://www.instagram.com/freedivinginternational?fqnt=N29tbG94MmZxaWN3" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.7h.01"/></svg></a></div></div>
+      <div><h2 class="footer-title">Направления</h2><ul class="footer-list"><li>Dahab (Египет)</li><li>Kash (Турция)</li><li>Анапа (Большой Утриш)</li><li>Philippines (Panglao, Coron)</li><li>Москва (бассейн МЧС)</li><li>Спас-Каменка</li><li>Церик-Кёль</li><li>Санкт-Петербург (бассейн A30)</li></ul></div>
+      <div><h2 class="footer-title">Навигация</h2><ul class="footer-list"><li><a href="index.html#about">О школе</a></li><li><a href="courses.html">Курсы</a></li><li><a href="tours.html">Туры</a></li><li><a href="#coaches">Тренеры</a></li><li><a href="#faq">FAQ</a></li><li><a href="#request">Контакты</a></li></ul></div>
+      <div><h2 class="footer-title">Контакты</h2><ul class="footer-list"><li><span class="footer-contact-label">Телефон / Telegram</span><span class="footer-contact-value">+7 982 552-22-55 или @FreedivingInternational</span></li><li><span class="footer-contact-label">Локации школы</span><span class="footer-contact-value">Дахаб · Москва · Санкт-Петербург</span></li></ul></div>
+    </div>
+    <p class="footer-bottom">© 2018–2026 FREEDIVING INTERNATIONAL. Все права защищены. <span class="developer-credit">· Разработка сайта — Данила · Telegram: <a href="https://t.me/DG8879" target="_blank" rel="noopener noreferrer">@DG8879</a></span></p>
+  </footer>
+
+  <script>
+    const $=selector=>document.querySelector(selector);
+    function setHeaderHeight(){
+      document.documentElement.style.setProperty("--header-h",(document.querySelector(".hdr")?.offsetHeight||82)+"px");
+    }
+    setHeaderHeight();
+    addEventListener("resize",setHeaderHeight);
+    const menuToggle=$("#menu-toggle"),mobileMenu=$("#site-menu");
+    function setMenuOpen(open){menuToggle.setAttribute("aria-expanded",String(open));mobileMenu.classList.toggle("is-open",open);document.body.classList.toggle("menu-open",open)}
+    menuToggle.addEventListener("click",()=>setMenuOpen(menuToggle.getAttribute("aria-expanded")!=="true"));
+    mobileMenu.addEventListener("click",event=>{if(event.target.closest("a"))setMenuOpen(false)});
+    window.addEventListener("resize",()=>{if(innerWidth>=1024)setMenuOpen(false)});
+
+    document.querySelectorAll(".a30-thumb").forEach(button=>{
+      button.addEventListener("click",()=>{
+        document.querySelectorAll(".a30-thumb").forEach(item=>item.classList.remove("is-active"));
+        button.classList.add("is-active");
+        $("#a30-why-photo").src=button.dataset.photo;
+      });
+    });
+
+    const form=$("#request-form"),nameField=$("#request-name"),contact=$("#request-contact"),contactError=$("#request-contact-error");
+    function validContact(value){const contactValue=value.trim();if(/^@[A-Za-z0-9_]{5,32}$/.test(contactValue))return true;const digits=contactValue.replace(/\D/g,"");return /^(?:\+7|7|8|\+)/.test(contactValue)&&/^\+?[\d\s()-]+$/.test(contactValue)&&digits.length>=10&&digits.length<=15}
+    contact.addEventListener("input",()=>{if(contact.classList.contains("invalid")&&validContact(contact.value)){contact.classList.remove("invalid");contact.setAttribute("aria-invalid","false");contactError.hidden=true}});
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      if(!nameField.value.trim()){nameField.classList.add("invalid");nameField.focus();return}
+      nameField.classList.remove("invalid");
+      if(!validContact(contact.value)){contact.classList.add("invalid");contact.setAttribute("aria-invalid","true");contactError.hidden=false;contact.focus();return}
+      contact.classList.remove("invalid");contact.setAttribute("aria-invalid","false");contactError.hidden=true;
+      $("#form-note").textContent="Контакт проверен. Для отправки заявок потребуется подключить сервер.";
+    });
+  </script>
+<div id="tg-popup" role="dialog" aria-modal="true" aria-labelledby="tg-popup-title" aria-hidden="true"><div class="tg-popup-card"><button id="tg-popup-close" type="button" aria-label="Закрыть">×</button><span class="tg-popup-kicker">FREEDIVING INTERNATIONAL</span><h2 id="tg-popup-title">Будьте в курсе наших выездов</h2><p>Присоединяйтесь к нашему Telegram-каналу Freediving International School — анонсы выездов, разборы техники и закрытые материалы</p><a class="tg-popup-join" id="tg-popup-join" href="https://t.me/FreedivingInternationalSchool" target="_blank" rel="noopener">Вступить в группу</a></div></div>
+<script id="tg-popup-script">
+(()=>{const popup=document.getElementById("tg-popup"),close=document.getElementById("tg-popup-close"),join=document.getElementById("tg-popup-join");if(!popup||!close||!join)return;const nextKey="tgNextShowTime",joinedKey="tgJoinedThisSession",sessionKey="tgPopupSessionStarted",initialDelay=300000,repeatDelay=600000;let timer;if(!sessionStorage.getItem(sessionKey)){sessionStorage.setItem(sessionKey,String(Date.now()));localStorage.setItem(nextKey,String(Date.now()+initialDelay))}function schedule(){if(sessionStorage.getItem(joinedKey))return;const next=Number(localStorage.getItem(nextKey));timer=window.setTimeout(()=>{if(sessionStorage.getItem(joinedKey))return;popup.classList.add("is-visible");popup.setAttribute("aria-hidden","false")},Math.max(0,next-Date.now()))}function hide(){popup.classList.remove("is-visible");popup.setAttribute("aria-hidden","true");localStorage.setItem(nextKey,String(Date.now()+repeatDelay));schedule()}close.addEventListener("click",hide);join.addEventListener("click",()=>{sessionStorage.setItem(joinedKey,"1");localStorage.removeItem(nextKey);window.clearTimeout(timer)});schedule()})();
+</script>
+  <script src="site-public.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+

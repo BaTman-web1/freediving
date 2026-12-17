@@ -1,0 +1,379 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03090F">
+  <title>Фридайвинг-кемп на Филиппинах — FREEDIVING INTERNATIONAL</title>
+  <meta name="description" content="Фридайвинг-кемп FREEDIVING INTERNATIONAL на Панглао и Короне: тренировки, Barracuda Lake, рифы и морское сафари.">
+  <style>
+    :root{--bg:#03090F;--cy:#00D4FF;--tx:#E8F4FA;--mut:#91A9B8;--line:rgba(255,255,255,.1);--header-h:82px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:146px}
+    body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{color:inherit}
+    img{display:block;max-width:100%}
+    h1,h2,h3,p{margin:0}
+    h1,h2,h3{line-height:1.12;letter-spacing:-.035em}
+    .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .mono{font:11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.08em}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    .hdr{position:fixed;inset:0 0 auto;z-index:50;height:82px;min-height:82px;padding:14px 24px;background:rgba(3,9,15,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .header-grid{display:grid;max-width:1360px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:56px;min-height:54px;margin:0 auto}
+    .nav-group{display:flex;align-items:center;gap:28px;color:#FFFFFF;font-size:16px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+    .nav-left{justify-content:flex-end}.nav-right{justify-content:flex-start}
+    .nav-group a{transition:color .2s ease}.nav-group a:hover{color:var(--cy)}.nav-group a[aria-current=page]{color:#fff}
+    .site-brand{display:grid;justify-items:center;gap:5px;color:#fff;text-align:center}
+    .header-logo{display:block;height:64px;width:auto;object-fit:contain;filter:brightness(1.1)}
+    .menu-toggle{display:none;width:42px;height:42px;place-content:center;gap:5px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.04);color:#fff;cursor:pointer}
+    .menu-toggle span{display:block;width:17px;height:1.5px;background:currentColor;transition:transform .2s ease}
+    .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+    .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+    .header-spacer{display:none}.mobile-drawer{display:none}
+    .menu-open{overflow:hidden}
+
+    .btn{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{border-color:var(--cy);background:var(--cy);color:#03090F;box-shadow:0 0 28px rgba(0,212,255,.2)}
+    .btn-secondary{background:rgba(255,255,255,.045)}
+    .btn-secondary:hover{border-color:rgba(0,212,255,.5)}
+    .tour-hero{position:relative;display:flex;min-height:94svh;flex-direction:column;justify-content:center;align-items:stretch;overflow:hidden;padding:84px 0 40px;background:#062536}
+    .tour-hero:before{position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,9,15,.14) 10%,rgba(3,9,15,.08) 38%,rgba(3,9,15,.82) 100%),linear-gradient(90deg,rgba(3,9,15,.88) 0%,rgba(3,9,15,.45) 60%,rgba(3,9,15,.15) 100%),url("image/8-e1721814976459.jpg") center/cover no-repeat;content:""}
+    .tour-hero:after{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 28%,rgba(0,212,255,.12),transparent 34%);content:""}
+    .hero-content{position:relative;z-index:1;display:flex;width:100%;max-width:1200px;flex-direction:column;justify-content:center;align-items:flex-start;margin:0 auto;padding:0 32px;text-align:left}
+    .hero-title{max-width:920px;color:#fff;font-size:64px;font-weight:700;line-height:1.06}
+    .hero-title .desktop-break{display:block}
+    .hero-lead{max-width:680px;margin-top:22px;color:rgba(255,255,255,.88);font-size:19px;line-height:1.5}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-actions .btn{padding:16px 32px;font-size:16px;font-weight:600}
+    .hero-telegram{display:inline-block;margin-top:18px;padding-bottom:2px;border-bottom:none;color:#00D4FF;font-size:15px;font-weight:600;text-decoration:none;transition:color .2s}
+    .hero-telegram:hover{color:#00D4FF}
+    section.content{padding:76px 0}
+    .stats{padding:38px 0 46px;border-bottom:1px solid var(--line)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+    .stat strong{display:block;color:var(--cy);font-size:clamp(27px,4vw,40px);font-weight:700;line-height:1.1}
+    .stat span{display:block;max-width:220px;margin-top:8px;color:var(--mut);font-size:13px}
+    .section-heading{max-width:700px;margin-bottom:32px}.section-heading .mono{color:var(--cy)}
+    .section-heading h2{margin-top:9px;font-size:clamp(32px,5vw,50px);font-weight:650}.section-heading p{margin-top:12px;color:var(--mut)}
+    .stay-section{padding:72px 0}.stay-heading{margin-bottom:26px}.stay-heading h2{font-size:clamp(32px,5vw,46px);font-weight:700}
+    .stay-grid{display:grid;grid-template-columns:1.15fr 1fr;grid-template-rows:220px 220px;gap:14px}
+    .stay-photo{min-width:0;min-height:0;overflow:hidden;border:1px solid rgba(0,212,255,.16);border-radius:16px;background:#071722}
+    .stay-photo:first-child{grid-row:span 2}
+    .stay-photo img{width:100%;height:100%;object-fit:cover;transition:transform .55s ease}
+    .stay-photo:hover img{transform:scale(1.04)}
+    .route-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .route-stage{padding:clamp(24px,4vw,38px);border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,rgba(10,31,44,.95),rgba(5,15,23,.94))}
+    .route-stage:first-child{border-color:rgba(0,212,255,.32);box-shadow:0 12px 50px rgba(0,212,255,.07)}
+    .route-stage .mono{color:var(--cy)}.route-stage h3{margin-top:12px;font-size:clamp(23px,3vw,32px)}
+    .route-stage p{margin-top:12px;color:#c2d2da}.route-stage ul{display:grid;gap:10px;margin:20px 0 0;padding:0;list-style:none}
+    .route-stage li{position:relative;padding-left:22px;color:#d4e4eb;font-size:14px}.route-stage li:before{position:absolute;left:0;color:var(--cy);content:"→"}
+    .route-section{padding:72px 0}
+    .price-section{padding:34px 0 72px}
+    .price-heading{max-width:820px;margin:0 auto 0;text-align:center}
+    .price-heading h2{font-size:42px;font-weight:700}
+    .price-card{width:min(100%,820px);margin:32px auto 0;padding:clamp(24px,4vw,42px);border:1px solid rgba(0,212,255,.38);border-radius:24px;background:radial-gradient(ellipse at 50% 0,rgba(0,212,255,.13),transparent 42%),linear-gradient(145deg,rgba(10,31,44,.98),rgba(5,15,23,.98));box-shadow:0 20px 70px rgba(0,212,255,.09)}
+    .price-card-head{text-align:center}
+    .price-card-head .mono{color:var(--cy)}
+    .price-card-head h3{margin-top:10px;color:#fff;font-size:clamp(28px,4vw,36px);font-weight:700}
+    .price-subtitle{margin-top:9px;color:#c2d2da;font-size:14px}
+    .price-amount{margin-top:24px;color:var(--cy);font-size:clamp(42px,7vw,60px);font-weight:750;line-height:1}
+    .price-deposit{margin-top:10px;color:#d8e6eb;font-size:14px}
+    .price-lists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px;margin-top:30px;padding-top:26px;border-top:1px solid rgba(255,255,255,.12)}
+    .price-list h4{margin:0 0 14px;color:var(--cy);font-size:12px;font-weight:750;letter-spacing:.12em}
+    .price-list ul{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+    .price-list li{position:relative;padding-left:24px;color:#d4e4eb;font-size:14px;line-height:1.5}
+    .price-list li:before{position:absolute;left:0;color:var(--cy);font-weight:800;content:"✓"}
+    .price-list--extra li:before{color:#7d94a1;content:"–"}
+    .price-cta{width:100%;margin-top:30px;min-height:56px;font-size:15px}
+    .day-program{padding:72px 0}.day-program-inner{width:min(100%,1000px);margin:0 auto}.day-program-prompt{margin:-12px 0 22px;color:var(--mut);text-align:center;font-size:14px}
+    .day-selector{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px}
+    .day-button{min-height:48px;padding:8px 10px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.045);color:#d8e6eb;font-size:13px;font-weight:650;cursor:pointer;transition:background .2s,border-color .2s,color .2s,transform .2s}
+    .day-button:hover{border-color:rgba(0,212,255,.45);transform:translateY(-1px)}
+    .day-button[aria-pressed=true]{border-color:var(--cy);background:var(--cy);color:#031019;box-shadow:0 0 22px rgba(0,212,255,.2)}
+    .day-card{width:min(100%,760px);margin:36px auto 0;padding:clamp(24px,4vw,40px);border:1px solid rgba(0,212,255,.24);border-radius:22px;background:linear-gradient(145deg,rgba(10,31,44,.96),rgba(5,15,23,.96));text-align:center}
+    .day-stage{color:var(--cy);font-size:11px;letter-spacing:.1em}.day-card h3{margin-top:10px;color:#fff;font-size:clamp(26px,4vw,38px)}
+    .day-schedule{margin-top:24px;border-top:1px solid rgba(255,255,255,.12);text-align:center}
+    .day-row{display:grid;grid-template-columns:minmax(100px,.36fr) minmax(0,1fr);gap:20px;padding:14px 8px;border-bottom:1px solid rgba(255,255,255,.1);align-items:center}
+    .day-time{color:#8cecff;font-size:13px;font-weight:700}.day-event{color:#d8e6eb;font-size:14px}
+    .coach-section{padding:72px 0}.coach-heading{max-width:820px;margin:0 auto 30px;text-align:center}.coach-heading h2{font-size:44px;font-weight:700}.coach-heading p{margin-top:9px;color:#8cecff;font-size:14px}
+    .coach-grid{display:grid;width:min(100%,820px);grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:0 auto}.coach-card{display:flex;flex-direction:column}.coach-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:16px}.coach-metric{margin-top:18px;color:var(--cy);font-size:38px;font-weight:700;line-height:1}.coach-metric-spacer{height:38px;margin-top:18px}.coach-description{margin-top:8px;color:var(--mut);font-size:13px}.coach-name{margin-top:auto;padding-top:12px;font-size:18px;font-weight:700}
+    .gallery-section{padding:72px 0}.gallery-grid{columns:3 240px;column-gap:14px}.gallery-item{display:block;width:100%;margin:0 0 14px;padding:0;overflow:hidden;break-inside:avoid;border:0;border-radius:16px;background:#071722;cursor:zoom-in}.gallery-item img{width:100%;height:var(--gallery-height,260px);object-fit:cover;transition:transform .65s}.gallery-item:nth-child(3n+1) img{--gallery-height:330px}.gallery-item:nth-child(3n+2) img{--gallery-height:230px}.gallery-item:nth-child(4n) img{--gallery-height:290px}
+    .lightbox{width:min(94vw,1200px);max-width:1200px;max-height:92vh;padding:12px;border:1px solid rgba(0,212,255,.25);border-radius:18px;background:#06111a;color:#fff}.lightbox::backdrop{background:rgba(1,6,10,.88);backdrop-filter:blur(8px)}.lightbox figure{margin:0}.lightbox img{width:100%;max-height:calc(92vh - 70px);object-fit:contain}.lightbox figcaption{padding:10px 4px 2px;color:#c5d6de;font-size:13px}.lightbox-close{position:fixed;top:20px;right:22px;z-index:2;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(3,9,15,.75);font-size:25px;cursor:pointer}
+    .faq-section{padding:70px 0}.faq-inner{width:min(100%,880px);margin:0 auto}.faq-search{width:100%;min-height:50px;margin:0 0 22px;padding:0 18px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:rgba(255,255,255,.035);color:var(--tx);outline:none}.faq-search:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,212,255,.12)}
+    .faq-list{border-top:1px solid var(--line)}.faq-item{border-bottom:1px solid var(--line)}.faq-question{display:flex;width:100%;min-height:70px;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border:0;background:none;color:#fff;text-align:left;font-size:17px;font-weight:600;cursor:pointer}.faq-icon{flex:none;color:var(--cy);font-size:25px;transition:transform .25s}.faq-question[aria-expanded=true] .faq-icon{transform:rotate(45deg)}
+    .faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s,opacity .2s}.faq-answer.is-open{grid-template-rows:1fr;opacity:1}.faq-answer-inner{overflow:hidden}.faq-answer p{padding:0 40px 20px 0;color:var(--mut);font-size:14px}.faq-empty{padding:18px 0;color:var(--mut)}
+    .request-section{padding:30px 0 88px}.request-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,70px);padding:clamp(24px,5vw,52px);border:1px solid rgba(0,212,255,.18);border-radius:26px;background:radial-gradient(ellipse at 0 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#0b1c28,#06111a)}.request-copy{align-self:center}.request-copy .mono{color:var(--cy)}.request-copy h2{margin-top:12px;font-size:clamp(34px,4.7vw,52px)}.request-copy p:last-child{max-width:360px;margin-top:14px;color:var(--mut)}
+    .request-form{display:grid;gap:14px}.form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:7px}.field label{color:#c4d7e0;font-size:13px;font-weight:600}.field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.04);color:var(--tx);outline:none}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,212,255,.12)}.field select option{background:#071722}.field .invalid{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.12)!important}.contact-error{color:#ff7373;font-size:12px}.form-note{min-height:18px;color:#9cecff;font-size:13px}.request-form .btn{width:100%;border:0}
+    .site-footer{border-top:1px solid rgba(255,255,255,.1);background:#02070C;padding:56px 20px 22px}.footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 28px;width:min(100%,1160px);margin:0 auto}.footer-brand{display:inline-flex}.footer-brand .header-logo{height:54px;width:auto}.footer-description{max-width:270px;margin-top:14px;color:var(--mut);font-size:14px}.footer-socials{display:flex;gap:10px;margin-top:18px}.footer-social{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:50%;color:#d5e5eb}.footer-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}.footer-title{margin:0 0 16px;font-size:13px}.footer-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}.footer-list li,.footer-list a{color:var(--mut);font-size:14px}.footer-list a:hover{color:var(--cy)}.footer-contact-label{display:block;color:#8da3af;font-size:12px}.footer-contact-value{color:#e6f0f4!important}.footer-bottom{width:min(100%,1160px);margin:42px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+    @media(max-width:1023px){.header-grid{grid-template-columns:1fr auto 1fr;gap:18px;min-height:54px}.menu-toggle{display:grid;justify-self:start}.header-spacer{display:block;width:42px;justify-self:end}.nav-group{display:none}.mobile-drawer{position:fixed;inset:82px 0 0;z-index:45;display:grid;align-content:start;gap:18px;overflow-y:auto;padding:22px 24px 36px;background:rgba(3,9,15,.97);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .22s ease,transform .22s ease,visibility .22s ease}.mobile-drawer.is-open{opacity:1;visibility:visible;transform:translateY(0)}.mobile-drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mobile-drawer-links a{display:flex;min-height:54px;align-items:center;padding:0 16px;border:1px solid rgba(255,255,255,.1);border-radius:14px;background:rgba(255,255,255,.035);font-size:15px}.mobile-drawer-links a:hover{border-color:rgba(0,212,255,.45);color:var(--cy)}.mobile-drawer-links a[aria-current=page]{border-color:rgba(0,212,255,.45);color:#fff}}
+    @media(min-width:1024px) and (max-width:1239px){.header-grid{gap:56px}}
+    @media(max-width:767px){.tour-hero{min-height:88svh;padding:84px 0 40px}.hero-content{padding-inline:24px}.hero-title{font-size:38px}.hero-title .desktop-break{display:none}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.stay-section{padding:54px 0}.stay-grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,180px);gap:10px}.stay-photo:first-child{grid-column:1 / -1;grid-row:auto}.route-grid{grid-template-columns:1fr}.day-program{padding:54px 0}.day-selector{grid-template-columns:repeat(4,minmax(0,1fr))}.day-card{margin-top:26px}.price-section{padding:24px 0 54px}.price-heading h2{font-size:36px}.price-lists{gap:22px}.request-card{grid-template-columns:1fr}.coach-grid{grid-template-columns:1fr;max-width:460px}.gallery-grid{columns:2 150px}.route-section,.coach-section,.gallery-section,.faq-section{padding:54px 0}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,520px)}.hdr{padding-inline:16px}.header-grid{gap:10px}.hero-title{font-size:38px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .btn{width:100%}.stay-grid{grid-template-columns:1fr;grid-template-rows:repeat(5,210px)}.stay-photo:first-child{grid-column:auto}.price-lists{grid-template-columns:1fr;gap:24px}.price-card{padding:24px 20px}.day-selector{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.day-button{min-height:44px;padding:7px 4px;font-size:12px}.day-row{grid-template-columns:1fr;gap:4px;padding:13px 4px}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+    @media(max-width:390px){.header-grid{gap:10px}}
+    @media(prefers-reduced-motion:reduce){.menu-toggle span,.mobile-drawer{transition:none}}
+    @media(max-width:1023px){.mobile-drawer{position:fixed;top:var(--header-h);right:0;bottom:0;left:0;z-index:999;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:20px;background:#03090F}.mobile-drawer-links{display:grid;width:min(100%,520px);grid-template-columns:1fr;gap:8px;margin:0 auto}.mobile-drawer-links a{justify-content:center;text-align:center}}
+    @media(max-width:768px){.tour-hero{min-height:auto;padding:calc(var(--header-h) + 24px) 0 40px;flex-direction:column}}
+  </style>
+<style id="tg-popup-styles">
+#tg-popup{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,5,10,.76);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+#tg-popup.is-visible{opacity:1;visibility:visible}
+#tg-popup .tg-popup-card{position:relative;width:min(100%,480px);padding:36px;border:1px solid rgba(0,212,255,.28);border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#10222d,#050d14);color:#e8f4fa;box-shadow:0 24px 90px rgba(0,0,0,.55);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+#tg-popup-close{position:absolute;top:14px;right:14px;display:flex;width:28px;height:28px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#d8eaf1;font:22px/1 system-ui,sans-serif;line-height:1;cursor:pointer;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+#tg-popup-close:hover{color:#fff;background:rgba(0,212,255,.14);box-shadow:0 0 16px rgba(0,212,255,.24)}
+#tg-popup .tg-popup-kicker{color:#00d4ff;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+#tg-popup h2{margin:12px 0 0;color:#fff;font-size:clamp(25px,5vw,34px);line-height:1.15;letter-spacing:-.03em}
+#tg-popup p{margin:14px 0 24px;color:#b8cbd5;font-size:15px}
+#tg-popup .tg-popup-join{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid #00d4ff;border-radius:999px;background:#00d4ff;color:#03090f;font-size:14px;font-weight:700;text-decoration:none}
+@media(max-width:520px){#tg-popup .tg-popup-card{padding:30px 24px}}
+</style>
+<style>.developer-credit{display:inline-block;margin-left:8px;color:inherit;opacity:.78}.developer-credit a{color:rgba(220,232,238,.72);text-decoration:none;transition:color .2s ease}.developer-credit a:hover{color:#22b8cf}</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="max-w-6xl mx-auto header-grid">
+    <nav class="nav-group nav-left" aria-label="Обучение и тренировки">
+      <a href="index.html#coaches">О нас</a><a href="soon.html">Курсы</a><a href="index.html#destinations">Туры</a><a href="soon.html">Регулярные тренировки</a>
+    </nav>
+    <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
+    <a class="site-brand" href="index.html" aria-label="FREEDIVING INTERNATIONAL — главная">
+      <img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo">
+    </a>
+    <nav class="nav-group nav-right" aria-label="Контакты и помощь">
+      <a href="soon.html">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="soon.html">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a>
+    </nav>
+    <span class="header-spacer" aria-hidden="true"></span>
+  </div>
+</header>
+<nav class="mobile-drawer" id="site-menu" aria-label="Мобильная навигация">
+  <div class="mobile-drawer-links">
+    <a href="index.html#coaches">О нас</a><a href="soon.html">Курсы</a><a href="index.html#destinations">Туры</a><a href="soon.html">Регулярные тренировки</a>
+    <a href="soon.html">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="soon.html">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a>
+  </div>
+</nav>
+
+  <main>
+    <section class="tour-hero" aria-labelledby="tour-title">
+      <div class="hero-content">
+        <h1 class="hero-title" id="tour-title">Фридайвинг на Филиппинах</h1>
+        <p class="hero-lead">Шесть глубинных тренировок на Панглао, лекции и разбор видео, затем Корон: Barracuda Lake, сеноты, дюгони и сафари.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#request">Записаться на кемп</a><a class="btn btn-secondary" href="#day-program">Программа по дням</a></div>
+        <a class="hero-telegram" href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Напишите нам в Telegram →</a>
+      </div>
+    </section>
+
+    <section class="stats" id="season"><div class="wrap stats-grid">
+      <div class="stat"><strong>13 дней</strong><span>насыщенная программа на двух островах</span></div>
+      <div class="stat"><strong>6</strong><span>глубинных тренировок на Панглао</span></div>
+      <div class="stat"><strong>12 мест</strong><span>камерная группа под контролем инструкторов</span></div>
+      <div class="stat"><strong>+29 °C</strong><span>тёплая вода без волн и течений</span></div>
+    </div></section>
+
+    <section class="day-program" id="day-program" aria-labelledby="day-program-title">
+      <div class="wrap day-program-inner">
+        <div class="section-heading" style="margin-right:auto;margin-left:auto;text-align:center"><p class="mono">13 ДНЕЙ · ПРОГРАММА</p><h2 id="day-program-title">Программа кемпа по дням</h2></div>
+        <p class="day-program-prompt">Нажимайте и выбирайте день программы</p>
+        <div class="day-selector" role="group" aria-label="Выберите день программы">
+          <button class="day-button" type="button" data-day="0" aria-pressed="true">День 1</button>
+          <button class="day-button" type="button" data-day="1" aria-pressed="false">День 2</button>
+          <button class="day-button" type="button" data-day="2" aria-pressed="false">День 3</button>
+          <button class="day-button" type="button" data-day="3" aria-pressed="false">День 4</button>
+          <button class="day-button" type="button" data-day="4" aria-pressed="false">День 5</button>
+          <button class="day-button" type="button" data-day="5" aria-pressed="false">День 6</button>
+          <button class="day-button" type="button" data-day="6" aria-pressed="false">День 7</button>
+          <button class="day-button" type="button" data-day="7" aria-pressed="false">День 8</button>
+          <button class="day-button" type="button" data-day="8" aria-pressed="false">День 9</button>
+          <button class="day-button" type="button" data-day="9" aria-pressed="false">День 10</button>
+          <button class="day-button" type="button" data-day="10" aria-pressed="false">День 11</button>
+          <button class="day-button" type="button" data-day="11" aria-pressed="false">День 12</button>
+          <button class="day-button" type="button" data-day="12" aria-pressed="false">День 13</button>
+        </div>
+        <article class="day-card" aria-live="polite">
+          <p class="day-stage" id="day-stage">ДЕНЬ 1 · ДОРОГА И ЗАСЕЛЕНИЕ</p>
+          <h3 id="day-title">Прилёт на Панглао</h3>
+          <div class="day-schedule" id="day-schedule">
+            <div class="day-row"><span class="day-time">После прилёта</span><span class="day-event">Заселение в отель</span></div>
+            <div class="day-row"><span class="day-time">Знакомство</span><span class="day-event">Знакомство с группой и инструкторами</span></div>
+            <div class="day-row"><span class="day-time">Брифинг</span><span class="day-event">Вводная информация по программе кемпа</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="coach-section" id="coaches"><div class="wrap">
+      <div class="coach-heading"><h2>Инструкторы кемпа</h2><p>Тренеры, которые ныряют сами</p></div>
+      <div class="coach-grid">
+        <article class="coach-card"><img src="image/Father.png" alt="Фархад Гусейнов" loading="lazy" decoding="async"><div class="coach-metric">92 м в глубину · 206 м в длину</div><p class="coach-description">Инструктор Molchanovs W3I и CMAS. Действующий спортсмен, призёр международных и всероссийских глубинных и бассейновых соревнований.</p><h3 class="coach-name">Фархад Гусейнов</h3></article>
+        <article class="coach-card"><img src="image/Mother.jpg" alt="Анна Гусейнова" loading="lazy" decoding="async"><div class="coach-metric">52 м в глубину · 127 м в длину</div><p class="coach-description">Инструктор по фридайвингу. Действующая спортсменка, призёр всероссийских глубинных и бассейновых соревнований.</p><h3 class="coach-name">Анна Гусейнова</h3></article>
+      </div>
+    </div></section>
+
+    <section class="stay-section" id="celvis-cottages" aria-labelledby="stay-title">
+      <div class="wrap">
+        <div class="section-heading stay-heading"><p class="mono">ПАНГЛАО · 9 НОЧЕЙ</p><h2 id="stay-title">Дом на Панглао: Celvis Cottages</h2><a class="maps-link" href="https://www.google.com/maps/place/Celvis+Cottages/@9.6171656,123.7726992,4381m/data=!3m1!1e3!4m9!3m8!1s0x33abad42f4cc1b31:0xf6ac0c06f7f5ba4f!5m2!4m1!1i2!8m2!3d9.6077327!4d123.775251!16s%2Fg%2F11c1c23zrb" target="_blank" rel="noopener">Открыть на Google Картах →</a></div>
+                <div class="stay-grid">
+          <div class="stay-photo"><img src="image/philhouse.jpg" alt="Celvis Cottages — зона отдыха и бассейн" loading="lazy" decoding="async"></div>
+          <div class="stay-photo"><img src="image/philhouse1.jpg" alt="Celvis Cottages — бассейн" loading="lazy" decoding="async"></div>
+          <div class="stay-photo"><img src="image/philipehouse53434123.jpg" alt="Уютный номер со спальней" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="price-section" id="price" aria-labelledby="price-title">
+      <div class="wrap">
+        <div class="price-heading"><p class="mono" style="color:var(--cy)">УЧАСТИЕ В КЕМПЕ</p><h2 id="price-title">Стоимость участия</h2></div>
+        <article class="price-card">
+          <div class="price-card-head">
+            <p class="mono">ПОЛНАЯ ПРОГРАММА · 13 ДНЕЙ</p>
+            <h3>Кемп по программе</h3>
+            <p class="price-subtitle">1 мая 2027 · Панглао и Корон. Ведут Фархад и Анна</p>
+            <p class="price-amount">235 000 ₽</p>
+            <p class="price-deposit">Предоплата 50 000 ₽. В группе 12 мест</p>
+          </div>
+          <div class="price-lists">
+            <div class="price-list">
+              <h4>ВХОДИТ</h4>
+              <ul>
+                <li>6 глубинных тренировок</li>
+                <li>5 утренних и 6 вечерних сухих занятий</li>
+                <li>Сертификация Molchanovs</li>
+                <li>9 ночей в Celvis Cottages на Панглао с завтраками</li>
+                <li>3 ночи в Celvis Cottages на Короне с завтраками</li>
+                <li>2 экскурсии на Короне</li>
+                <li>Паром Панглао – Себу</li>
+                <li>Трансферы из аэропорта и обратно, трансфер на тренировки</li>
+              </ul>
+            </div>
+            <div class="price-list price-list--extra">
+              <h4>ОПЛАЧИВАЕТСЯ ОТДЕЛЬНО</h4>
+              <ul>
+                <li>Перелёт до Панглао и с Корона</li>
+                <li>Перелёт Себу – Корон</li>
+                <li>Обеды и ужины на Панглао</li>
+                <li>Экскурсия в выходной день</li>
+                <li>Регистрационный взнос за сертификацию</li>
+              </ul>
+            </div>
+          </div>
+          <a class="btn btn-primary price-cta" href="#request">Записаться на кемп по программе</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="route-section" id="route"><div class="wrap">
+      <div class="section-heading"><p class="mono">13 ДНЕЙ · ДВА ОСТРОВА</p><h2>Маршрут кемпа: два острова за одну поездку</h2></div>
+      <div class="route-grid">
+        <article class="route-stage"><p class="mono">ЭТАП 1 · 9 НОЧЕЙ</p><h3>Панглао · Celvis Cottages</h3><p>Спокойная глубина в пяти минутах от берега — начинаем кемп с практики и системной работы над техникой.</p><ul><li>6 глубинных тренировок с буя</li><li>5 утренних и 6 вечерних сухих занятий: растяжка, дыхание и продувка</li><li>Лекции и видеоразбор техники</li></ul></article>
+        <article class="route-stage"><p class="mono">ЭТАП 2 · 3 НОЧИ</p><h3>Корон · Venus</h3><p>Переезжаем на Корон и исследуем его озёра, сеноты и подводные места.</p><ul><li>Паром Панглао – Себу и перелёт на Корон</li><li>Barracuda Lake: термальное озеро с термоклинами среди карстовых скал</li><li>Сеноты и фридайвинг на мелководных затонувших кораблях</li><li>Возможность встретить дюгоней и 2 морские экскурсии</li></ul></article>
+      </div>
+    </div></section>
+
+    
+
+    <section class="faq-section" id="faq"><div class="wrap faq-inner">
+      <div class="section-heading"><p class="mono">ПЕРЕД ПОЕЗДКОЙ</p><h2>Частые вопросы</h2></div>
+      <label class="sr-only" for="faq-search">Поиск по вопросам</label><input class="faq-search" id="faq-search" type="search" placeholder="Поиск по вопросам">
+      <div class="faq-list" id="faq-list">
+        <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1">Нужна ли виза на Филиппины?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a1" aria-hidden="true" inert><div class="faq-answer-inner"><p>Визовые правила зависят от гражданства, срока поездки и действующих требований. Перед покупкой билетов проверьте актуальные условия у официальных источников и требования к сроку действия паспорта.</p></div></div></article>
+        <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2">Как добраться до Себу и Панглао?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a2" aria-hidden="true" inert><div class="faq-answer-inner"><p>Маршрут и пересадки зависят от города вылета. До Панглао можно добраться через аэропорт Панглао или через Себу с дальнейшим трансфером и паромом; детали логистики команда согласует перед поездкой.</p></div></div></article>
+        <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3">Какое снаряжение взять с собой?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a3" aria-hidden="true" inert><div class="faq-answer-inner"><p>Возьмите личную маску, трубку и ласты, если они у вас есть. Перед поездкой инструкторы пришлют актуальный список снаряжения и подскажут по аренде и температуре воды.</p></div></div></article>
+        <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4">Подойдёт ли кемп начинающим?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a4" aria-hidden="true" inert><div class="faq-answer-inner"><p>Уровень и допуск к глубинным тренировкам обсуждаются с инструкторами заранее. Оставьте заявку и расскажите о своём опыте, чтобы подобрать подходящий формат.</p></div></div></article>
+        <p class="faq-empty" id="faq-empty" hidden>По вашему запросу вопросов не найдено.</p>
+      </div>
+    </div></section>
+
+    <section class="request-section" id="request"><div class="wrap"><div class="request-card">
+      <div class="request-copy"><p class="mono">ПАНГЛАО · КОРОН · ФИЛИППИНЫ</p><h2>Записаться на кемп на Филиппины</h2><p>Расскажите о себе и опыте — команда поможет с форматом участия и деталями поездки.</p></div>
+      <form class="request-form" id="request-form" novalidate>
+        <input type="hidden" name="destination" value="Philippines">
+        <div class="form-row"><div class="field"><label for="request-name">Имя</label><input id="request-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div><div class="field"><label for="request-contact">Телефон или Telegram</label><input id="request-contact" name="contact" autocomplete="tel" placeholder="+7 982 552-22-55 или ваш Telegram" aria-describedby="request-contact-error" aria-invalid="false" required><span class="contact-error" id="request-contact-error" hidden>Введите корректный номер телефона или ник в Telegram</span></div></div>
+        <div class="form-row"><div class="field"><label for="request-people">Количество человек</label><select id="request-people" name="people"><option>1 человек</option><option>2 человека</option><option>3 человека</option><option>4 человека</option></select></div><div class="field"><label for="request-level">Ваш уровень</label><select id="request-level" name="level"><option value="">Выберите уровень</option><option>Начинаю с нуля</option><option>Есть базовый курс</option><option>Опытный фридайвер</option></select></div></div>
+        <div class="field"><label for="request-comment">Комментарий</label><textarea id="request-comment" name="comment" placeholder="Интересующий пакет, даты или вопрос"></textarea></div>
+        <button class="btn btn-primary" type="submit">Отправить заявку</button><p class="form-note" id="form-note" role="status"></p>
+      </form>
+    </div></div></section>
+  </main>
+
+  <footer class="site-footer"><div class="footer-grid">
+    <div><a class="footer-brand" href="index.html" aria-label="Главная"><img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a><p class="footer-description">Профессиональная школа фридайвинга. Экспедиции и курсы по всему миру с 2018 года.</p><div class="footer-socials"><a class="footer-social" href="https://t.me/FreedivingInternational" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.8-7.1L3 10.5 21 3Z"/><path d="m9.7 13.9 5-5"/></svg></a><a class="footer-social" href="https://youtube.com/@freedivinginternational?si=vSR8GmRDaplcf1Ar" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z"/><path d="m9.5 15.5 6-3.5-6-3.5z"/></svg></a><a class="footer-social" href="https://www.instagram.com/freedivinginternational?fqnt=N29tbG94MmZxaWN3" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.7h.01"/></svg></a></div></div>
+    <div><h2 class="footer-title">Направления</h2><ul class="footer-list"><li>Dahab (Египет)</li><li>Kash (Турция)</li><li>Анапа (Большой Утриш)</li><li>Philippines (Panglao, Coron)</li><li>Москва (бассейн МЧС)</li><li>Спас-Каменка</li><li>Церик-Кёль</li><li>Санкт-Петербург (А-30)</li></ul></div>
+    <div><h2 class="footer-title">Навигация</h2><ul class="footer-list"><li><a href="index.html#about">О школе</a></li><li><a href="courses.html">Курсы</a></li><li><a href="tours.html">Туры</a></li><li><a href="#coaches">Тренеры</a></li><li><a href="#faq">FAQ</a></li><li><a href="#request">Контакты</a></li></ul></div>
+    <div><h2 class="footer-title">Контакты</h2><ul class="footer-list"><li><span class="footer-contact-label">Телефон / Telegram</span><span class="footer-contact-value">+7 982 552-22-55 или @FreedivingInternational</span></li><li><span class="footer-contact-label">Локации школы</span><span class="footer-contact-value">Панглао · Корон · Дахаб</span></li></ul></div>
+  </div><p class="footer-bottom">© 2018–2026 FREEDIVING INTERNATIONAL. Все права защищены. <span class="developer-credit">· Разработка сайта — Данила · Telegram: <a href="https://t.me/DG8879" target="_blank" rel="noopener noreferrer">@DG8879</a></span></p></footer>
+
+  <dialog class="lightbox" id="lightbox"><button class="lightbox-close" type="button" aria-label="Закрыть фотографию">×</button><figure><img id="lightbox-image" alt=""><figcaption id="lightbox-caption"></figcaption></figure></dialog>
+  <script>
+    const $=s=>document.querySelector(s);
+    const menuToggle=$("#menu-toggle"),mobileMenu=$("#site-menu");
+    function setMenuOpen(open){menuToggle.setAttribute("aria-expanded",String(open));mobileMenu.classList.toggle("is-open",open);document.body.classList.toggle("menu-open",open)}
+    menuToggle.addEventListener("click",()=>setMenuOpen(menuToggle.getAttribute("aria-expanded")!=="true"));
+    mobileMenu.addEventListener("click",e=>{if(e.target.closest("a"))setMenuOpen(false)});
+    window.addEventListener("resize",()=>{if(innerWidth>=1024)setMenuOpen(false)});
+        const campDays=[
+      {stage:"ДЕНЬ 1 · ДОРОГА И ЗАСЕЛЕНИЕ",title:"Прилёт на Панглао",events:[["После прилёта","Заселение в отель"],["Знакомство","Знакомство с группой и инструкторами"],["Брифинг","Брифинг по программе"]]},
+      {stage:"ДЕНЬ 2 · ТРЕНИРОВОЧНЫЙ ДЕНЬ",title:"Тренировочный день",events:[["09:00","Выезд на спот"],["10:00–11:30","Тренировка"],["17:00-18:30","Сухая тренировка, компенсация, разбор видео"]]},
+      {stage:"ДЕНЬ 3 · ТРЕНИРОВОЧНЫЙ ДЕНЬ",title:"Тренировочный день",events:[["09:00","Выезд на спот"],["10:00–11:30","Тренировка"],["17:00-18:30","Сухая тренировка, компенсация, разбор видео"]]},
+      {stage:"ДЕНЬ 4 · ВОССТАНОВЛЕНИЕ",title:"День отдыха и восстановления",events:[["В течение дня","Свободный день на острове"],["По желанию","Экскурсии или массаж"]]},
+      {stage:"ДЕНЬ 5 · ТРЕНИРОВОЧНЫЙ ДЕНЬ",title:"Тренировочный день",events:[["09:00","Выезд на спот"],["10:00–11:30","Тренировка"],["17:00-18:30","Сухая тренировка, компенсация, разбор видео"]]},
+      {stage:"ДЕНЬ 6 · ТРЕНИРОВОЧНЫЙ ДЕНЬ",title:"Тренировочный день",events:[["09:00","Выезд на спот"],["10:00–11:30","Тренировка"],["17:00-18:30","Сухая тренировка, компенсация, разбор видео"]]},
+      {stage:"ДЕНЬ 7 · ОТДЫХ НА ПАНГЛАО",title:"Свободный день на Панглао",events:[["На выбор","Отдых на пляже, прогулки по острову или факультативный снорклинг"]]},
+      {stage:"ДЕНЬ 8 · ТРЕНИРОВОЧНЫЙ ДЕНЬ",title:"Тренировочный день",events:[["09:00","Выезд на спот"],["10:00–11:30","Тренировка"],["17:00-18:30","Сухая тренировка, компенсация, разбор видео"]]},
+      {stage:"ДЕНЬ 9 · ПЕРЕЕЗД",title:"Переезд на Корон",events:[["Утро","Паром и трансфер на остров Корон"],["После прибытия","Заселение в отель"],["Вечер","Брифинг"]]},
+      {stage:"ДЕНЬ 10 · BARRACUDA LAKE",title:"Озеро Barracuda Lake",events:[["Программа дня","Погружения в уникальном термальном озере среди карстовых скал"],["Во время погружений","Подводная съёмка"]]},
+      {stage:"ДЕНЬ 11 · МОРСКОЕ САФАРИ",title:"Сеноты, рэки и морское сафари",events:[["Программа дня","Фридайвинг на затонувших кораблях"],["Программа дня","Исследование сенотов и поиск дюгоней"]]},
+      {stage:"ДЕНЬ 12 · ТРЕНИРОВОЧНЫЙ ДЕНЬ",title:"Тренировочный день",events:[["09:00","Выезд на спот"],["10:00–11:30","Тренировка"],["17:00-18:30","Сухая тренировка, компенсация, разбор видео"]]},
+      {stage:"ДЕНЬ 13 · ВОЗВРАЩЕНИЕ",title:"Заключительный день и вылет домой",events:[["Утро","Завтрак"],["Перед вылетом","Трансфер в аэропорт"],["По расписанию","Вылет домой"]]}
+    ];
+    const dayButtons=document.querySelectorAll(".day-button"),dayStage=$("#day-stage"),dayTitle=$("#day-title"),daySchedule=$("#day-schedule");
+    dayButtons.forEach(button=>button.addEventListener("click",()=>{
+      const day=campDays[Number(button.dataset.day)];
+      dayButtons.forEach(item=>item.setAttribute("aria-pressed",String(item===button)));
+      dayStage.textContent=day.stage;dayTitle.textContent=day.title;daySchedule.replaceChildren();
+      day.events.forEach(([time,event])=>{
+        const row=document.createElement("div"),timeCell=document.createElement("span"),eventCell=document.createElement("span");
+        row.className="day-row";timeCell.className="day-time";eventCell.className="day-event";
+        timeCell.textContent=time;eventCell.textContent=event;row.append(timeCell,eventCell);daySchedule.append(row);
+      });
+    }));
+    document.querySelectorAll(".faq-question").forEach(button=>button.addEventListener("click",()=>{
+      const open=button.getAttribute("aria-expanded")!=="true";
+      document.querySelectorAll(".faq-question").forEach(item=>{item.setAttribute("aria-expanded","false");const panel=$("#"+item.getAttribute("aria-controls"));panel.classList.remove("is-open");panel.setAttribute("aria-hidden","true");panel.toggleAttribute("inert",true)});
+      if(open){button.setAttribute("aria-expanded","true");const panel=$("#"+button.getAttribute("aria-controls"));panel.classList.add("is-open");panel.setAttribute("aria-hidden","false");panel.toggleAttribute("inert",false)}
+    }));
+    const faqSearch=$("#faq-search");faqSearch.addEventListener("input",()=>{const term=faqSearch.value.trim().toLocaleLowerCase("ru");let visible=0;document.querySelectorAll(".faq-item").forEach(item=>{const match=item.querySelector(".faq-question").textContent.toLocaleLowerCase("ru").includes(term);item.hidden=!match;if(match)visible++});$("#faq-empty").hidden=visible!==0});
+    const lightbox=$("#lightbox"),lightboxImage=$("#lightbox-image"),lightboxCaption=$("#lightbox-caption");
+
+    const galleryGrid=document.querySelector(".gallery-grid");
+    philippinesGalleryFiles.forEach((file,index)=>{
+      const button=document.createElement("button");
+      button.className="gallery-item";
+      button.type="button";
+      button.dataset.caption="Кадры Филиппин · "+(index+1);
+      button.innerHTML='<img src="image/2026/'+encodeURI(file)+'" alt="Кадр кемпа на Филиппинах '+(index+1)+'" loading="lazy">';
+      galleryGrid.appendChild(button);
+    });
+    document.querySelectorAll(".gallery-item").forEach(button=>button.addEventListener("click",()=>{const image=button.querySelector("img");lightboxImage.src=image.currentSrc||image.src;lightboxImage.alt=image.alt;lightboxCaption.textContent=button.dataset.caption;lightbox.showModal()}));
+    $(".lightbox-close").addEventListener("click",()=>lightbox.close());lightbox.addEventListener("click",e=>{if(e.target===lightbox)lightbox.close()});
+    function validContact(value){const contact=value.trim();if(/^@[A-Za-z0-9_]{5,32}$/.test(contact))return true;const digits=contact.replace(/\D/g,"");return /^(?:\+7|7|8|\+)/.test(contact)&&/^\+?[\d\s()-]+$/.test(contact)&&digits.length>=10&&digits.length<=15}
+    const form=$("#request-form"),contact=$("#request-contact"),contactError=$("#request-contact-error");
+    contact.addEventListener("input",()=>{if(contact.classList.contains("invalid")&&validContact(contact.value)){contact.classList.remove("invalid");contact.setAttribute("aria-invalid","false");contactError.hidden=true}});
+    form.addEventListener("submit",e=>{e.preventDefault();const name=$("#request-name");if(!name.value.trim()){name.classList.add("invalid");name.focus();return}name.classList.remove("invalid");if(!validContact(contact.value)){contact.classList.add("invalid");contact.setAttribute("aria-invalid","true");contactError.hidden=false;contact.focus();return}contact.classList.remove("invalid");contact.setAttribute("aria-invalid","false");contactError.hidden=true;$("#form-note").textContent="Контакт проверен. Для отправки заявок потребуется подключить сервер."});
+  </script>
+<div id="tg-popup" role="dialog" aria-modal="true" aria-labelledby="tg-popup-title" aria-hidden="true"><div class="tg-popup-card"><button id="tg-popup-close" type="button" aria-label="Закрыть">×</button><span class="tg-popup-kicker">FREEDIVING INTERNATIONAL</span><h2 id="tg-popup-title">Будьте в курсе наших выездов</h2><p>Присоединяйтесь к нашему Telegram-каналу Freediving International School — анонсы выездов, разборы техники и закрытые материалы</p><a class="tg-popup-join" id="tg-popup-join" href="https://t.me/FreedivingInternationalSchool" target="_blank" rel="noopener">Вступить в группу</a></div></div>
+<script id="tg-popup-script">
+(()=>{const popup=document.getElementById("tg-popup"),close=document.getElementById("tg-popup-close"),join=document.getElementById("tg-popup-join");if(!popup||!close||!join)return;const nextKey="tgNextShowTime",joinedKey="tgJoinedThisSession",sessionKey="tgPopupSessionStarted",initialDelay=300000,repeatDelay=600000;let timer;if(!sessionStorage.getItem(sessionKey)){sessionStorage.setItem(sessionKey,String(Date.now()));localStorage.setItem(nextKey,String(Date.now()+initialDelay))}function schedule(){if(sessionStorage.getItem(joinedKey))return;const next=Number(localStorage.getItem(nextKey));timer=window.setTimeout(()=>{if(sessionStorage.getItem(joinedKey))return;popup.classList.add("is-visible");popup.setAttribute("aria-hidden","false")},Math.max(0,next-Date.now()))}function hide(){popup.classList.remove("is-visible");popup.setAttribute("aria-hidden","true");localStorage.setItem(nextKey,String(Date.now()+repeatDelay));schedule()}close.addEventListener("click",hide);join.addEventListener("click",()=>{sessionStorage.setItem(joinedKey,"1");localStorage.removeItem(nextKey);window.clearTimeout(timer)});schedule()})();
+</script>
+  <script src="site-public.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
