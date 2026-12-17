@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -104,6 +104,19 @@
     @media(prefers-reduced-motion:reduce){.menu-toggle span,.mobile-drawer{transition:none!important}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
+<style id="tg-popup-styles">
+#tg-popup{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,5,10,.76);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+#tg-popup.is-visible{opacity:1;visibility:visible}
+#tg-popup .tg-popup-card{position:relative;width:min(100%,480px);padding:36px;border:1px solid rgba(0,212,255,.28);border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#10222d,#050d14);color:#e8f4fa;box-shadow:0 24px 90px rgba(0,0,0,.55);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+#tg-popup-close{position:absolute;top:14px;right:14px;display:flex;width:28px;height:28px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#d8eaf1;font:22px/1 system-ui,sans-serif;line-height:1;cursor:pointer;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+#tg-popup-close:hover{color:#fff;background:rgba(0,212,255,.14);box-shadow:0 0 16px rgba(0,212,255,.24)}
+#tg-popup .tg-popup-kicker{color:#00d4ff;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+#tg-popup h2{margin:12px 0 0;color:#fff;font-size:clamp(25px,5vw,34px);line-height:1.15;letter-spacing:-.03em}
+#tg-popup p{margin:14px 0 24px;color:#b8cbd5;font-size:15px}
+#tg-popup .tg-popup-join{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid #00d4ff;border-radius:999px;background:#00d4ff;color:#03090f;font-size:14px;font-weight:700;text-decoration:none}
+@media(max-width:520px){#tg-popup .tg-popup-card{padding:30px 24px}}
+</style>
+<style>.developer-credit{display:inline-block;margin-left:8px;color:inherit;opacity:.78}.developer-credit a{color:rgba(220,232,238,.72);text-decoration:none;transition:color .2s ease}.developer-credit a:hover{color:#22b8cf}</style>
 </head>
 <body>
   <header class="hdr">
@@ -116,13 +129,13 @@
         <img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo">
       </a>
       <nav class="nav-group nav-right" aria-label="Компания и магазин">
-        <a href="index.html#partners">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="index.html#shop">Магазин</a><a href="index.html#contacts">Помощь</a>
+        <a href="index.html#partners">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="index.html#shop">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a>
       </nav>
       <span class="header-spacer" aria-hidden="true"></span>
       <nav class="mobile-drawer" id="site-menu" aria-label="Мобильная навигация">
         <div class="mobile-drawer-links">
           <a href="index.html#about">О нас</a><a href="courses.html">Курсы</a><a href="tours.html" aria-current="page">Туры</a><a href="courses.html#programs">Регулярные тренировки</a>
-          <a href="index.html#partners">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="index.html#shop">Магазин</a><a href="index.html#contacts">Помощь</a>
+          <a href="index.html#partners">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="index.html#shop">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a>
         </div>
       </nav>
     </div>
@@ -206,7 +219,7 @@
       </div>
     </section>
   </main>
-  <footer><div class="wrap foot"><a href="index.html" aria-label="FREEDIVING INTERNATIONAL — главная"><img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a><span>© FREEDIVING INTERNATIONAL</span><span><a href="courses.html">Курсы</a> · <a href="tours.html">Туры</a></span></div></footer>
+  <footer><div class="wrap foot"><a href="index.html" aria-label="FREEDIVING INTERNATIONAL — главная"><img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a><span>© FREEDIVING INTERNATIONAL <span class="developer-credit">· Разработка сайта — Данила · Telegram: <a href="https://t.me/DG8879" target="_blank" rel="noopener noreferrer">@DG8879</a></span></span><span><a href="courses.html">Курсы</a> · <a href="tours.html">Туры</a></span></div></footer>
   <script>
     const menuToggle = document.querySelector("#menu-toggle");
     const mobileMenu = document.querySelector("#site-menu");
@@ -227,5 +240,15 @@
       if (window.innerWidth >= 1024) setMenuOpen(false);
     });
   </script>
+<div id="tg-popup" role="dialog" aria-modal="true" aria-labelledby="tg-popup-title" aria-hidden="true"><div class="tg-popup-card"><button id="tg-popup-close" type="button" aria-label="Закрыть">×</button><span class="tg-popup-kicker">FREEDIVING INTERNATIONAL</span><h2 id="tg-popup-title">Будьте в курсе наших выездов</h2><p>Присоединяйтесь к нашему Telegram-каналу Freediving International School — анонсы выездов, разборы техники и закрытые материалы</p><a class="tg-popup-join" id="tg-popup-join" href="https://t.me/FreedivingInternationalSchool" target="_blank" rel="noopener">Вступить в группу</a></div></div>
+<script id="tg-popup-script">
+(()=>{const popup=document.getElementById("tg-popup"),close=document.getElementById("tg-popup-close"),join=document.getElementById("tg-popup-join");if(!popup||!close||!join)return;const nextKey="tgNextShowTime",joinedKey="tgJoinedThisSession",sessionKey="tgPopupSessionStarted",initialDelay=300000,repeatDelay=600000;let timer;if(!sessionStorage.getItem(sessionKey)){sessionStorage.setItem(sessionKey,String(Date.now()));localStorage.setItem(nextKey,String(Date.now()+initialDelay))}function schedule(){if(sessionStorage.getItem(joinedKey))return;const next=Number(localStorage.getItem(nextKey));timer=window.setTimeout(()=>{if(sessionStorage.getItem(joinedKey))return;popup.classList.add("is-visible");popup.setAttribute("aria-hidden","false")},Math.max(0,next-Date.now()))}function hide(){popup.classList.remove("is-visible");popup.setAttribute("aria-hidden","true");localStorage.setItem(nextKey,String(Date.now()+repeatDelay));schedule()}close.addEventListener("click",hide);join.addEventListener("click",()=>{sessionStorage.setItem(joinedKey,"1");localStorage.removeItem(nextKey);window.clearTimeout(timer)});schedule()})();
+</script>
+  <script src="site-public.js" defer></script>
 </body>
 </html>
+
+
+
+
+

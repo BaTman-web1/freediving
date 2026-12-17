@@ -1,0 +1,772 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#03090F">
+  <title>X Water, Китай — выезд FREEDIVING INTERNATIONAL</title>
+  <meta name="description" content="Фридайвинг-выезд FREEDIVING INTERNATIONAL в бассейн X Water в Юньнане: глубина до 42 м, трёхуровневые нырялки и поездка по провинции.">
+  <style>
+    :root{--bg:#03090F;--cy:#00D4FF;--tx:#E8F4FA;--mut:#91A9B8;--line:rgba(255,255,255,.1);--header-h:82px}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:146px}
+    body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button{color:inherit}
+    img{display:block;max-width:100%}
+    h1,h2,h3,h4,p{margin:0}
+    h1,h2,h3{line-height:1.12;letter-spacing:-.035em}
+    .wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .mono{font:11px/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace;letter-spacing:.08em}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0)}
+
+    .hdr{position:fixed;inset:0 0 auto;z-index:50;height:82px;padding:14px 24px;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(3,9,15,.85);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+    .header-grid{display:grid;width:min(1360px,100%);min-height:54px;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:56px;margin:auto}
+    .nav-group{display:flex;align-items:center;gap:28px;color:#fff;font-size:16px;font-weight:700;letter-spacing:.01em;white-space:nowrap}
+    .nav-left{justify-content:flex-end}.nav-right{justify-content:flex-start}
+    .nav-group a{transition:color .2s}.nav-group a:hover{color:var(--cy)}
+    .site-brand{display:grid;justify-items:center}
+    .header-logo{display:block;height:64px;width:auto;object-fit:contain;filter:brightness(1.1)}
+    .menu-toggle{display:none;width:42px;height:42px;place-content:center;gap:5px;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.04);cursor:pointer}
+    .menu-toggle span{display:block;width:17px;height:1.5px;background:currentColor}
+    .menu-toggle[aria-expanded=true] span:first-child{transform:translateY(3.25px) rotate(45deg)}
+    .menu-toggle[aria-expanded=true] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
+    .header-spacer,.mobile-drawer{display:none}
+    body.menu-open{overflow:hidden}
+
+    .btn{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid rgba(255,255,255,.18);border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn-primary{border-color:var(--cy);background:var(--cy);color:#03090F;box-shadow:0 0 28px rgba(0,212,255,.2)}
+    .btn-secondary{background:rgba(255,255,255,.045)}
+    .tour-hero{display:grid;min-height:88svh;grid-template-columns:1fr 1fr;padding-top:var(--header-h);background:#071A23}
+    .hero-content{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:64px 56px}
+    .hero-title{max-width:620px;color:#fff;font-size:clamp(38px,4.2vw,56px);font-weight:700;line-height:1.1}
+    .hero-lead{max-width:480px;margin-top:18px;color:#A9B8C0;font-size:17px;line-height:1.65}
+    .hero-visual{position:relative;min-width:0;min-height:100%;padding:28px;background:#063447}
+    .hero-photo-card{position:relative;width:100%;height:100%;min-height:520px;overflow:hidden;border:1px solid rgba(255,255,255,.12);border-radius:26px;background:#071722}
+    .hero-photo-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%}
+    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-actions .btn{padding:16px 32px;font-size:16px;font-weight:600}
+    .hero-telegram{display:inline-block;margin-top:18px;color:var(--cy);font-size:15px;font-weight:600}
+    .hero-telegram:hover{color:#8cecff}
+    .stats{padding:38px 0 46px;border-bottom:1px solid var(--line)}
+    .stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px}
+    .stat strong{display:block;color:var(--cy);font-size:clamp(27px,4vw,40px);font-weight:700;line-height:1.1}
+    .stat span{display:block;max-width:220px;margin-top:8px;color:var(--mut);font-size:13px}
+    .section-heading{max-width:700px;margin-bottom:32px}
+    .section-heading .mono{color:var(--cy)}
+    .section-heading h2{margin-top:9px;font-size:clamp(32px,5vw,50px);font-weight:650}
+    .section-heading p{margin-top:12px;color:var(--mut)}
+
+    .levels-section,.trips-section,.price-section,.logistics-section,.faq-section,.coach-section{padding:72px 0}
+    .levels-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .level-card{min-height:220px;padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(145deg,rgba(10,31,44,.96),rgba(5,15,23,.94))}
+    .level-card:first-child{border-color:rgba(0,212,255,.32)}
+    .level-card .mono{color:var(--cy)}
+    .level-card h3{margin-top:12px;font-size:28px}
+    .level-card p{margin-top:12px;color:#bdd0da;font-size:14px}
+    .trips-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .trip-card{position:relative;min-height:380px;overflow:hidden;border:1px solid rgba(255,255,255,.09);border-radius:20px;background:#071722;isolation:isolate}
+    .trip-card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .trip-card:after{position:absolute;inset:0;background:linear-gradient(180deg,transparent 25%,rgba(3,9,15,.94));content:""}
+    .trip-copy{position:absolute;z-index:1;right:22px;bottom:22px;left:22px}
+    .trip-copy .mono{color:#8cecff}
+    .trip-copy h3{margin-top:7px;font-size:26px}
+    .trip-copy p{margin-top:8px;color:#d4e4eb;font-size:14px}
+    .gallery-section{padding:72px 0}
+    .xwater-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .xwater-gallery-item{position:relative;height:280px;overflow:hidden;padding:0;border:1px solid rgba(255,255,255,.09);border-radius:18px;background:#071722;cursor:zoom-in}
+    .xwater-gallery-item img{width:100%;height:100%;object-fit:cover;transition:transform .55s}
+    .xwater-gallery-item:hover img{transform:scale(1.04)}
+
+    .price-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,7vw,78px);align-items:center}
+    .price-intro h2{font-size:clamp(36px,5vw,54px)}
+    .price-intro p{max-width:470px;margin-top:16px;color:var(--mut)}
+    .price-card{padding:clamp(24px,4vw,42px);border:1px solid rgba(0,212,255,.34);border-radius:24px;background:radial-gradient(ellipse at 50% 0,rgba(0,212,255,.13),transparent 42%),linear-gradient(145deg,rgba(10,31,44,.98),rgba(5,15,23,.98));box-shadow:0 20px 70px rgba(0,212,255,.08)}
+    .price-card .mono{color:var(--cy)}
+    .price-card h3{margin-top:10px;font-size:32px}
+    .price-amount{margin-top:22px;color:var(--cy);font-size:56px;font-weight:750;line-height:1}
+    .price-advance{margin-top:10px;color:#d7e5eb}
+    .price-includes{display:grid;gap:10px;margin:24px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.12);list-style:none}
+    .price-includes li{position:relative;padding-left:24px;color:#d7e5eb;font-size:14px}
+    .price-includes li:before{position:absolute;left:0;color:var(--cy);content:"✓"}
+    .price-card .btn{width:100%;margin-top:28px;min-height:56px}
+
+    .coach-heading{max-width:820px;margin:0 auto 30px;text-align:center}
+    .coach-heading h2{font-size:44px;font-weight:700}
+    .coach-heading p{margin-top:9px;color:#8cecff;font-size:14px}
+    .coach-grid{display:grid;width:min(100%,820px);grid-template-columns:repeat(2,minmax(0,1fr));gap:36px;margin:0 auto}
+    .coach-card{display:flex;flex-direction:column}
+    .coach-card img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center top;border-radius:16px}
+    .coach-metric{margin-top:18px;color:var(--cy);font-size:38px;font-weight:700;line-height:1}
+    .coach-metric-spacer{height:38px;margin-top:18px}
+    .coach-description{margin-top:8px;color:var(--mut);font-size:13px}
+    .coach-name{margin-top:auto;padding-top:12px;font-size:18px;font-weight:700}
+
+    .logistics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .logistics-card{padding:26px;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.025)}
+    .logistics-card h3{margin-bottom:10px;font-size:20px}
+    .logistics-card p{color:var(--mut);font-size:14px}
+    .faq-inner{width:min(100%,880px);margin:0 auto}
+    .faq-inner .section-heading{text-align:center;margin-inline:auto}
+    .faq-list{border-top:1px solid var(--line)}
+    .faq-item{border-bottom:1px solid var(--line)}
+    .faq-question{display:flex;width:100%;min-height:70px;align-items:center;justify-content:space-between;gap:18px;padding:17px 0;border:0;background:none;color:#fff;text-align:left;font-size:17px;font-weight:600;cursor:pointer}
+    .faq-question[aria-expanded=true] .faq-icon{transform:rotate(45deg)}
+    .faq-icon{flex:none;color:var(--cy);font-size:25px;transition:transform .25s}
+    .faq-answer{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .3s,opacity .2s}
+    .faq-answer.is-open{grid-template-rows:1fr;opacity:1}
+    .faq-answer-inner{overflow:hidden}
+    .faq-answer p{padding:0 40px 20px 0;color:var(--mut);font-size:14px}
+
+    .request-section{padding:30px 0 88px}
+    .request-card{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,6vw,70px);padding:clamp(24px,5vw,52px);border:1px solid rgba(0,212,255,.18);border-radius:26px;background:radial-gradient(ellipse at 0 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#0b1c28,#06111a)}
+    .request-copy{align-self:center}
+    .request-copy .mono{color:var(--cy)}
+    .request-copy h2{margin-top:12px;font-size:clamp(34px,4.7vw,52px)}
+    .request-copy p:last-child{max-width:360px;margin-top:14px;color:var(--mut)}
+    .request-form{display:grid;gap:14px}
+    .form-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .field{display:grid;gap:7px}
+    .field label{color:#c4d7e0;font-size:13px;font-weight:600}
+    .field input,.field select,.field textarea{width:100%;min-height:48px;padding:12px 15px;border:1px solid rgba(255,255,255,.13);border-radius:12px;background:rgba(255,255,255,.04);color:var(--tx);outline:none}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--cy);box-shadow:0 0 0 3px rgba(0,212,255,.12)}
+    .field .invalid{border-color:#ef4444!important;box-shadow:0 0 0 3px rgba(239,68,68,.12)!important}
+    .contact-error{color:#ff7373;font-size:12px}
+    .form-note{min-height:18px;color:#9cecff;font-size:13px}
+    .request-form .btn{width:100%;border:0}
+    .stay-section{padding:72px 0;background:linear-gradient(180deg,rgba(0,212,255,.025),transparent)}
+    .stay-layout{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:44px;align-items:start}
+    .stay-copy h2{font-size:clamp(32px,5vw,46px)}
+    .stay-copy p{margin-top:16px;color:var(--mut);font-size:15px;line-height:1.75}
+    .stay-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:clamp(240px,28vw,360px);gap:14px}
+    .stay-photo{position:relative;min-width:0;overflow:hidden;padding:0;border:1px solid rgba(0,212,255,.16);border-radius:15px;background:#071722;cursor:zoom-in}
+
+    .stay-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+    .stay-photo:hover img{transform:scale(1.045)}
+    .stay-lightbox{width:min(94vw,1200px);max-width:1200px;max-height:92vh;padding:12px;border:1px solid rgba(0,212,255,.25);border-radius:18px;background:#06111a;color:#fff}
+    .stay-lightbox::backdrop{background:rgba(1,6,10,.88);backdrop-filter:blur(8px)}
+    .stay-lightbox img{display:block;width:100%;max-height:calc(92vh - 60px);object-fit:contain}
+    .stay-lightbox-close{position:fixed;top:20px;right:22px;z-index:2;width:42px;height:42px;border:1px solid rgba(255,255,255,.25);border-radius:50%;background:rgba(3,9,15,.75);color:white;font-size:25px;cursor:pointer}
+    @media(max-width:899px){.stay-layout{grid-template-columns:1fr;gap:24px}}
+    @media(max-width:600px){.stay-section{padding:54px 0}.stay-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:220px}}
+    .park-section,.arrival-section{padding:72px 0}
+    .feature-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:38px;align-items:center}
+    .feature-copy h2{font-size:clamp(34px,5vw,48px)}
+    .feature-copy>p{margin-top:16px;color:var(--mut);font-size:15px;line-height:1.75}
+    .feature-image{width:100%;height:520px;object-fit:cover;border:1px solid rgba(0,212,255,.18);border-radius:24px;background:#071722}
+    .park-cards,.arrival-cards{display:grid;gap:14px;margin-top:30px}
+    .park-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .feature-card{padding:22px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:linear-gradient(145deg,rgba(10,31,44,.96),rgba(5,15,23,.94))}
+    .feature-card h3{font-size:19px}
+    .feature-card p{margin-top:9px;color:#bdd0da;font-size:14px;line-height:1.65}
+    .arrival-intro{max-width:900px;margin-bottom:26px}
+    .arrival-intro h2{font-size:clamp(34px,5vw,48px)}
+    .arrival-intro>p{margin-top:14px;color:var(--mut);font-size:15px;line-height:1.75}
+    .arrival-cards{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0}
+    .arrival-note{margin-top:18px;padding:17px 20px;border-left:3px solid var(--cy);border-radius:0 12px 12px 0;background:rgba(0,212,255,.06);color:#c8dce5;font-size:14px}
+    .where-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+    .where-photo{height:210px;overflow:hidden;border:1px solid rgba(255,255,255,.1);border-radius:15px;background:#071722}
+    .where-photo img{width:100%;height:100%;object-fit:cover;transition:transform .45s}
+    .where-photo:hover img{transform:scale(1.04)}
+    @media(max-width:899px){.feature-split{grid-template-columns:1fr}.feature-image{height:420px}.arrival-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:767px){.park-section,.arrival-section{padding:54px 0}.park-cards,.arrival-cards{grid-template-columns:1fr}.where-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.where-photo{height:170px}.feature-image{height:340px}}
+    .site-footer{border-top:1px solid rgba(255,255,255,.1);background:#02070C;padding:56px 20px 22px}
+    .footer-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:38px 28px;width:min(100%,1160px);margin:0 auto}
+    .footer-brand{display:inline-flex}
+    .footer-brand .header-logo{height:54px;width:auto}
+    .footer-description{max-width:270px;margin-top:14px;color:var(--mut);font-size:14px}
+    .footer-socials{display:flex;gap:10px;margin-top:18px}
+    .footer-social{display:grid;width:38px;height:38px;place-items:center;border:1px solid rgba(255,255,255,.14);border-radius:50%;color:#d5e5eb}
+    .footer-social svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6}
+    .footer-title{margin:0 0 16px;font-size:13px}
+    .footer-list{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+    .footer-list li,.footer-list a{color:var(--mut);font-size:14px}
+    .footer-list a:hover{color:var(--cy)}
+    .footer-contact-label{display:block;color:#8da3af;font-size:12px}
+    .footer-contact-value{color:#e6f0f4!important}
+    .footer-bottom{width:min(100%,1160px);margin:42px auto 0;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}
+    @media(max-width:1023px){.header-grid{grid-template-columns:1fr auto 1fr;gap:18px}.menu-toggle{display:grid;justify-self:start}.header-spacer{display:block;width:42px}.nav-group{display:none}.mobile-drawer{position:fixed;inset:82px 0 0;z-index:49;display:grid;align-content:start;gap:18px;padding:22px 24px;background:rgba(3,9,15,.97);backdrop-filter:blur(22px);opacity:0;visibility:hidden}.mobile-drawer.is-open{opacity:1;visibility:visible}.mobile-drawer-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.mobile-drawer-links a{display:flex;min-height:54px;align-items:center;padding:0 16px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035)}}
+    @media(max-width:767px){.tour-hero{min-height:88svh;padding:84px 0 40px}.hero-content{padding-inline:24px}.hero-title{font-size:38px}.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}.levels-grid,.trips-grid,.logistics-grid,.price-layout,.request-card{grid-template-columns:1fr}.levels-section,.trips-section,.price-section,.logistics-section,.gallery-section,.faq-section,.coach-section{padding:54px 0}.coach-grid{grid-template-columns:1fr;max-width:460px}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.trip-card{min-height:320px}.xwater-gallery{grid-template-columns:1fr 1fr}.xwater-gallery-item{height:220px}}
+    @media(max-width:520px){.wrap{width:min(100% - 32px,520px)}.hdr{padding-inline:16px}.header-grid{gap:10px}.hero-actions{align-items:stretch;flex-direction:column}.hero-actions .btn{width:100%}.form-row{grid-template-columns:1fr}.footer-grid{grid-template-columns:1fr}}
+    @media(max-width:1023px){.mobile-drawer{position:fixed;top:var(--header-h);right:0;bottom:0;left:0;z-index:999;display:flex;flex-direction:column;align-items:center;overflow-y:auto;padding:20px;background:#03090F}.mobile-drawer-links{display:grid;width:min(100%,520px);grid-template-columns:1fr;gap:8px;margin:0 auto}.mobile-drawer-links a{justify-content:center;text-align:center}}
+    @media(max-width:899px){.tour-hero{grid-template-columns:1fr;min-height:0}.hero-content{padding:42px 24px 36px}.hero-visual{height:420px;min-height:0;padding:0 24px 28px}.hero-photo-card{min-height:360px}}
+    @media(max-width:520px){.hero-visual{height:340px;padding-inline:16px}.hero-photo-card{min-height:300px;border-radius:20px}}
+  </style>
+<style id="tg-popup-styles">
+#tg-popup{position:fixed;inset:0;z-index:2000;display:grid;place-items:center;padding:20px;background:rgba(0,5,10,.76);backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility .25s ease}
+#tg-popup.is-visible{opacity:1;visibility:visible}
+#tg-popup .tg-popup-card{position:relative;width:min(100%,480px);padding:36px;border:1px solid rgba(0,212,255,.28);border-radius:24px;background:radial-gradient(ellipse at 100% 0,rgba(0,212,255,.14),transparent 42%),linear-gradient(145deg,#10222d,#050d14);color:#e8f4fa;box-shadow:0 24px 90px rgba(0,0,0,.55);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+#tg-popup-close{position:absolute;top:14px;right:14px;display:flex;width:28px;height:28px;align-items:center;justify-content:center;padding:0;border:0;border-radius:50%;background:transparent;color:#d8eaf1;font:22px/1 system-ui,sans-serif;line-height:1;cursor:pointer;transition:color .2s ease,background-color .2s ease,box-shadow .2s ease}
+#tg-popup-close:hover{color:#fff;background:rgba(0,212,255,.14);box-shadow:0 0 16px rgba(0,212,255,.24)}
+#tg-popup .tg-popup-kicker{color:#00d4ff;font:11px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+#tg-popup h2{margin:12px 0 0;color:#fff;font-size:clamp(25px,5vw,34px);line-height:1.15;letter-spacing:-.03em}
+#tg-popup p{margin:14px 0 24px;color:#b8cbd5;font-size:15px}
+#tg-popup .tg-popup-join{display:inline-flex;min-height:50px;align-items:center;justify-content:center;padding:0 24px;border:1px solid #00d4ff;border-radius:999px;background:#00d4ff;color:#03090f;font-size:14px;font-weight:700;text-decoration:none}
+@media(max-width:520px){#tg-popup .tg-popup-card{padding:30px 24px}}
+</style>
+<style>.developer-credit{display:inline-block;margin-left:8px;color:inherit;opacity:.78}.developer-credit a{color:rgba(220,232,238,.72);text-decoration:none;transition:color .2s ease}.developer-credit a:hover{color:#22b8cf}</style>
+</head>
+<body>
+  <header class="hdr">
+    <div class="header-grid">
+      <nav class="nav-group nav-left" aria-label="Обучение и тренировки"><a href="index.html#coaches">О нас</a><a href="soon.html">Курсы</a><a href="index.html#destinations">Туры</a><a href="soon.html">Регулярные тренировки</a></nav>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-menu"><span></span><span></span></button>
+      <a class="site-brand" href="index.html" aria-label="FREEDIVING INTERNATIONAL — главная"><img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a>
+      <nav class="nav-group nav-right" aria-label="Компания и магазин"><a href="soon.html">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="soon.html">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a></nav>
+      <span class="header-spacer" aria-hidden="true"></span>
+    </div>
+  </header>
+  <nav class="mobile-drawer" id="site-menu" aria-label="Мобильная навигация"><div class="mobile-drawer-links"><a href="index.html#coaches">О нас</a><a href="soon.html">Курсы</a><a href="index.html#destinations">Туры</a><a href="soon.html">Регулярные тренировки</a><a href="soon.html">Партнёры</a><a href="index.html#contacts">Контакты</a><a href="soon.html">Магазин</a><a href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Помощь</a></div></nav>
+
+  <main>
+    <section class="tour-hero" aria-labelledby="tour-title">
+      <div class="hero-content">
+        <h1 class="hero-title" id="tour-title">X Water: глубина и цветные дни Юньнаня</h1>
+        <p class="hero-lead">Поездка в один из крупнейших глубоких бассейнов Китая с системными тренировками на тросе, разбором техники и необычными прогулками по провинции Юньнань.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#request">Записаться на выезд</a></div>
+        <a class="hero-telegram" href="https://t.me/FreedivingInternational" target="_blank" rel="noopener">Напишите нам в Telegram →</a>
+      </div>
+      <div class="hero-visual"><div class="hero-photo-card"><img src="image/X-Water/photo_28_2026-12-15_10-22-58.jpg" alt="Фридайвер на тросе в голубой шахте X-Water" fetchpriority="high"></div></div>
+    </section>
+    <section class="stats" aria-label="Ключевые цифры X Water">
+      <div class="wrap stats-grid">
+        <div class="stat"><strong>42 м</strong><span>максимальная глубина бассейна</span></div>
+        <div class="stat"><strong>27–28 °C</strong><span>тёплая вода круглый год</span></div>
+        <div class="stat"><strong>5 платформ</strong><span>глубины для тренировки и нырялок</span></div>
+        <div class="stat"><strong>3 нырялки</strong><span>основные точки практики в один трек</span></div>
+      </div>
+    </section>
+
+    <section class="levels-section" id="levels">
+      <div class="wrap">
+        <div class="section-heading"><p class="mono">ПРОГРАММА ГЛУБИН</p><h2>Уровни 2–42 м</h2><p>Рабочие глубины подбирает инструктор по опыту и состоянию участника.</p></div>
+        <div class="levels-grid">
+          <article class="level-card"><p class="mono">УРОВЕНЬ 1 · 2–12 М</p><h3>Комфорт и техника</h3><p>Компенсация, равновесие, плавательная техника и уверенная работа с ластами.</p></article>
+          <article class="level-card"><p class="mono">УРОВЕНЬ 2 · 12–25 М</p><h3>Свободное падение</h3><p>Темп спуска, продувка и контроль безопасности на средних глубинах.</p></article>
+          <article class="level-card"><p class="mono">УРОВЕНЬ 3 · 25–42 М</p><h3>Работа на глубине</h3><p>Индивидуальные профили нырков для подготовленных участников и видеоразбор.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trips-section" id="trips">
+      <div class="wrap">
+        <div class="section-heading"><p class="mono">10–25 МАРТА 2027</p><h2>Три выезда по Юньнаню</h2></div>
+        <div class="trips-grid">
+          <article class="trip-card"><img src="image/X-Water/вфцвфввцфвф.webp" alt="Горный пейзаж Юньнаня" loading="lazy" decoding="async"><div class="trip-copy"><p class="mono">ПРИРОДА</p><h3>Выезд к скалам</h3><p>Панорамная прогулка и спокойный акклиматизационный день перед глубинными тренировками.</p></div></article>
+          <article class="trip-card"><img src="image/X-Water/Будда.jpg" alt="Золотая статуя Будды в красном проёме" loading="lazy" decoding="async"><div class="trip-copy"><p class="mono">КУЛЬТУРА</p><h3>Поездка к монастырю</h3><p>Горная архитектура, традиционные ритуалы и виды на долину Юньнаня.</p></div></article>
+          <article class="trip-card"><img src="image/X-Water/Плантация.jpg" alt="Чайная плантация в Юньнане" loading="lazy" decoding="async"><div class="trip-copy"><p class="mono">ЮЖНЫЙ КИТАЙ</p><h3>Экскурсия на чайную плантацию</h3><p>Дегустирование местного чая, встреча с мастером и прогулка по террасам.</p></div></article>
+        </div>
+      </div>
+    </section>
+<!-- === БЛОК РИТМА ДНЯ И ГАЛЕРЕИ X-WATER === -->
+<style>
+  .xw-rhythm-sec, .xw-gal-sec {
+    padding: 80px 24px;
+    background: #03090F;
+    color: #F0F6FC;
+    font-family: inherit;
+  }
+  .xw-wrap {
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .xw-kicker {
+    font-size: 12px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #00D4FF;
+    margin-bottom: 12px;
+  }
+  .xw-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 700;
+    line-height: 1.15;
+    margin: 0 0 16px;
+  }
+  .xw-lead {
+    max-width: 660px;
+    color: #9FB3C8;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+  }
+  .xw-legend {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+    font-size: 13px;
+    color: #9FB3C8;
+  }
+  .xw-legend span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .xw-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .xw-dot.water { background: #00D4FF; }
+  .xw-dot.land { background: #C8A96E; }
+  .xw-dot.road { background: #5C7285; }
+
+  .xw-days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  @media (max-width: 860px) {
+    .xw-days-grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+  @media (max-width: 520px) {
+    .xw-days-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  .xw-day-card {
+    background: rgba(10, 24, 38, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+    cursor: pointer;
+    text-align: left;
+    color: inherit;
+    transition: border-color 0.2s, transform 0.2s, background 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 120px;
+  }
+  .xw-day-card:hover {
+    border-color: rgba(0, 212, 255, 0.45);
+    transform: translateY(-2px);
+  }
+  .xw-day-card.active {
+    border-color: #00D4FF;
+    background: rgba(0, 212, 255, 0.08);
+  }
+  .xw-day-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 600;
+    color: #DCE8F2;
+  }
+  .xw-bar {
+    height: 36px;
+    border-radius: 6px;
+    width: 100%;
+    margin-top: auto;
+  }
+  .xw-bar.water { background: rgba(0, 212, 255, 0.22); border: 1px solid rgba(0, 212, 255, 0.5); }
+  .xw-bar.land { background: rgba(200, 169, 110, 0.22); border: 1px solid rgba(200, 169, 110, 0.5); }
+  .xw-bar.road { background: rgba(92, 114, 133, 0.22); border: 1px solid rgba(92, 114, 133, 0.5); }
+
+  .xw-detail-box {
+    background: rgba(10, 24, 38, 0.75);
+    border: 1px solid rgba(0, 212, 255, 0.2);
+    border-radius: 16px;
+    padding: 24px 28px;
+    max-width: 680px;
+  }
+  .xw-detail-meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: #9FB3C8;
+    margin-bottom: 8px;
+  }
+  .xw-detail-title {
+    font-size: 22px;
+    font-weight: 700;
+    margin: 0 0 10px;
+    color: #FFFFFF;
+  }
+  .xw-detail-text {
+    font-size: 15px;
+    line-height: 1.6;
+    color: #B6C6D6;
+    margin: 0;
+  }
+
+  /* Галерея 13 фото X-Water */
+  .xw-photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+  }
+  .xw-photo-item {
+    border-radius: 14px;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: #081522;
+  }
+  .xw-photo-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease;
+  }
+  .xw-photo-item:hover img {
+    transform: scale(1.04);
+  }
+</style>
+
+<section class="xw-rhythm-sec" id="rhythm">
+  <div class="xw-wrap">
+    <div class="xw-kicker">— 12 М · РИТМ</div>
+    <h2 class="xw-title">Вода по утрам, остальное — на суше</h2>
+    <p class="xw-lead">
+      Три утренние тренировки в бассейне, между ними сухие занятия, мастер-классы и экскурсии.
+      Глубинная работа идёт на свежую голову, а день остаётся свободным — так за неделю успеваешь и нырять, и увидеть Китай.
+    </p>
+
+    <div class="xw-legend">
+      <span><i class="xw-dot water"></i> вода</span>
+      <span><i class="xw-dot land"></i> суша</span>
+      <span><i class="xw-dot road"></i> дорога</span>
+    </div>
+
+    <div class="xw-days-grid" id="xwDaysGrid"></div>
+
+    <div class="xw-detail-box" id="xwDetailBox">
+      <div class="xw-detail-meta">
+        <i class="xw-dot water" id="xwDetailDot"></i>
+        <span id="xwDetailDate">День 1 · дорога</span>
+      </div>
+      <h3 class="xw-detail-title" id="xwDetailTitle">Прилёт и заселение в Цзяньдэ</h3>
+      <p class="xw-detail-text" id="xwDetailText">Трансфер в отель рядом с комплексом X-Water, знакомство с группой, отдых после перелёта и брифинг перед стартом тренировок.</p>
+    </div>
+  </div>
+</section>
+
+<section class="xw-gal-sec" id="xwater-gallery">
+  <div class="xw-wrap">
+    <div class="xw-kicker">ЧАША 42 М · КАДРЫ ИЗ БАССЕЙНА</div>
+    <h2 class="xw-title">Атмосфера X-Water</h2>
+    <div class="xw-photo-grid" id="xwPhotoGrid"></div>
+  </div>
+</section>
+
+<script>
+  (function () {
+    const xwSchedule = [
+      {
+        day: "День 1",
+        type: "road",
+        typeLabel: "дорога",
+        title: "Прилёт и заселение в Цзяньдэ",
+        text: "Встреча группы, трансфер в отель при комплексе X-Water, отдых после дороги и вечерний установочный брифинг с инструкторами."
+      },
+      {
+        day: "День 2",
+        type: "water",
+        typeLabel: "вода",
+        title: "Адаптация и первая глубина",
+        text: "Утренняя разминка на суше и первая сессия в чаше X-Water: проверка отгрузки, спокойные нырки на комфортную глубину и отработка продувки."
+      },
+      {
+        day: "День 3",
+        type: "water",
+        typeLabel: "вода",
+        title: "Глубинная сессия и разбор техники",
+        text: "Работа по тросу, контроль расслабления на глубине, видеосъёмка погружений и подробный разбор ошибок после воды."
+      },
+      {
+        day: "День 4",
+        type: "land",
+        typeLabel: "суша",
+        title: "День на суше",
+        text: "Цзяньдэ с русскоговорящим гидом: парк Руки Будды (Малин Тяньгуань) со стеклянными мостами и подъёмником и храм Большой Милости (Дацысянь) — постройки на отвесной скале и гигантский Смеющийся Будда."
+      },
+      {
+        day: "День 5",
+        type: "water",
+        typeLabel: "вода",
+        title: "Прогресс по глубине и мастер-класс",
+        text: "Утренняя тренировка в глубоководной шахте до 42 м, отработка уверенного разворота и свободного падения, днём — сухой практикум по компенсации."
+      },
+      {
+        day: "День 6",
+        type: "water",
+        typeLabel: "вода",
+        title: "Финальная сессия и подводные кадры",
+        text: "Закрепление личных рекордов, финальный разбор с тренерами и подведение итогов кемпа."
+      },
+      {
+        day: "День 7",
+        type: "road",
+        typeLabel: "дорога",
+        title: "Сборы и вылет домой",
+        text: "Завтрак, выезд из отеля и трансфер в аэропорт."
+      }
+    ];
+
+    const grid = document.getElementById("xwDaysGrid");
+    const dDot = document.getElementById("xwDetailDot");
+    const dDate = document.getElementById("xwDetailDate");
+    const dTitle = document.getElementById("xwDetailTitle");
+    const dText = document.getElementById("xwDetailText");
+
+    function selectDay(idx) {
+      const item = xwSchedule[idx];
+      document.querySelectorAll(".xw-day-card").forEach((el, i) => {
+        el.classList.toggle("active", i === idx);
+      });
+      dDot.className = "xw-dot " + item.type;
+      dDate.textContent = item.day + " · " + item.typeLabel;
+      dTitle.textContent = item.title;
+      dText.textContent = item.text;
+    }
+
+    xwSchedule.forEach((item, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "xw-day-card" + (idx === 3 ? " active" : "");
+      btn.innerHTML =
+        '<div class="xw-day-top"><span>' + item.day + '</span><i class="xw-dot ' + item.type + '"></i></div>' +
+        '<div class="xw-bar ' + item.type + '"></div>';
+      btn.addEventListener("click", () => selectDay(idx));
+      grid.appendChild(btn);
+    });
+    selectDay(3);
+
+    const xwPhotos = [
+      "photo_9_2026-12-15_10-22-58.jpg",
+      "photo_13_2026-12-15_10-22-58.jpg",
+      "photo_28_2026-12-15_10-22-58.jpg",
+      "photo_29_2026-12-15_10-22-58.jpg",
+      "photo_30_2026-12-15_10-22-58.jpg",
+      "photo_31_2026-12-15_10-22-58.jpg",
+      "photo_32_2026-12-15_10-22-58.jpg",
+      "photo_33_2026-12-15_10-22-58.jpg",
+      "photo_35_2026-12-15_10-22-58.jpg",
+      "photo_36_2026-12-15_10-22-58.jpg",
+      "photo_37_2026-12-15_10-22-58.jpg",
+      "photo_39_2026-12-15_10-22-58.jpg"
+    ];
+
+    const photoGrid = document.getElementById("xwPhotoGrid");
+    xwPhotos.forEach((file) => {
+      const card = document.createElement("div");
+      card.className = "xw-photo-item";
+      card.innerHTML = '<img src="image/X-Water/' + file + '" alt="Бассейн X-Water" loading="lazy">';
+      photoGrid.appendChild(card);
+    });
+  })();
+</script>
+
+   
+
+    <section class="price-section" id="price">
+      <div class="wrap price-layout">
+        <div class="price-intro"><p class="mono" style="color:var(--cy)">ИНТЕНСИВ В X WATER</p><h2>Стоимость выезда</h2><p>Программа включает тренировочные дни, проживание и организацию культурных поездок по Юньнаню.</p></div>
+        <article class="price-card">
+          <p class="mono">КИТАЙ · 10–25 МАРТА 2027</p>
+          <h3>Погружения и программа Юньнаня</h3>
+          <p class="price-amount">150 000 ₽</p>
+          <p class="price-advance">Аванс 40 000 ₽</p>
+          <ul class="price-includes">
+            <li>Обучение в бассейне X Water на глубины до 42 м</li>
+            <li>Личные инструкции, разборы и подводная видеосъёмка</li>
+            <li>Организация трёх выездов: скалы, монастырь и чайная плантация</li>
+            <li>Трансфер из Куньмина и помощь с маршрутом по месту</li>
+          </ul>
+          <a class="btn btn-primary" href="#request">Записаться на выезд X Water</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="coach-section" id="coaches">
+      <div class="wrap">
+        <div class="coach-heading"><h2>Инструкторы выезда</h2><p>Тренеры, которые ныряют сами</p></div>
+        <div class="coach-grid">
+          <article class="coach-card"><img src="image/Father.png" alt="Фархад Гусейнов" loading="lazy" decoding="async"><div class="coach-metric" hidden>92 м в глубину · 206 м в длину</div><p class="coach-description">Инструктор Molchanovs W3I и CMAS. Действующий спортсмен, призёр международных и всероссийских глубинных и бассейновых соревнований.</p><h3 class="coach-name">Фархад Гусейнов</h3></article>
+          <article class="coach-card"><img src="image/Mother.jpg" alt="Анна Гусейнова" loading="lazy" decoding="async"><div class="coach-metric" hidden>52 м в глубину · 127 м в длину</div><p class="coach-description">Инструктор по фридайвингу. Действующая спортсменка, призёр всероссийских глубинных и бассейновых соревнований.</p><h3 class="coach-name">Анна Гусейнова</h3></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="park-section" id="buddha-park" aria-labelledby="park-title">
+      <div class="wrap">
+        <div class="feature-split">
+          <div class="feature-copy"><p class="mono" style="color:var(--cy)">ЭКСКУРСИЯ · МАЛИН ТЯНЬГУАНЬ</p><h2 id="park-title">Парк Руки Будды</h2><p>Малин Тяньгуань — его все зовут парком Руки Будды, по главной смотровой площадке. Парк стоит на карстовых скалах примерно в километре над уровнем моря, час с небольшим от бассейна. Его построили недавно и устроили так, что подниматься пешком почти не нужно: наверх везут подъёмники, а дальше вы сами решаете, насколько страшно хотите провести день.</p></div>
+          <img class="feature-image" src="image/X-Water/8.png" alt="Смотровая площадка парка Руки Будды в горах Юньнаня" loading="lazy" decoding="async">
+        </div>
+        <div class="park-cards">
+          <article class="feature-card"><h3>Мост-ладонь</h3><p>Смотровая площадка выходит из скалы в форме золотой руки Будды, под ней открытая долина. Главный кадр места, и на ветру он заметно покачивается.</p></article>
+          <article class="feature-card"><h3>Зеркало неба</h3><p>Зеркальная площадка на вершине. Снимать лучше утром или за час до заката, иначе бьёт контровой свет.</p></article>
+          <article class="feature-card"><h3>Стеклянный жёлоб</h3><p>Прозрачный спуск по склону на несколько километров, с поворотами. Дождевик и бахилы выдают, телефон пристёгивают ремешком.</p></article>
+          <article class="feature-card"><h3>Виа феррата</h3><p>Маршрут по отвесной стене на скобах и тросах, с подвесными мостиками. Проходится примерно за полтора часа, есть участок попроще рядом с водопадом.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="arrival-section" id="arrival" aria-labelledby="arrival-title">
+      <div class="wrap">
+        <div class="arrival-intro"><p class="mono" style="color:var(--cy)">МАРШРУТ · ХАНЧЖОУ</p><h2 id="arrival-title">Как добираются</h2><p>Точка сбора одна: аэропорт Ханчжоу (HGH), автобус в 13:00 19 марта. Прямые рейсы в сам Ханчжоу есть из Москвы и Алматы; Сибирь и Дальний Восток летят прямыми в Шанхай и доезжают поездом за час, из Бишкека летят через Пекин.</p></div>
+        <div class="arrival-cards">
+          <article class="feature-card"><h3>Автобус</h3><p>Общий трансфер от аэропорта Ханчжоу до бассейна 19 марта в 13:00 и обратно 24 марта. Микроавтобус на девятнадцать мест — вся группа с багажом едет вместе. Входит в пакет, ждать и искать такси не нужно.</p></article>
+          <article class="feature-card"><h3>Шанхай</h3><p>Из Новосибирска, Красноярска, Владивостока и Иркутска в Шанхай идут прямые рейсы S7 — вылет 18 марта, без пересадок. От Шанхая до Ханчжоу скоростным поездом около часа.</p></article>
+          <article class="feature-card"><h3>Виза</h3><p>Не нужна. В мае 2026 года Китай продлил безвизовый въезд для россиян до конца 2027 года: обычный загранпаспорт, до 30 дней, никаких приглашений и анкет.</p></article>
+          <article class="feature-card"><h3>Для кого</h3><p>И для новичков, и для опытных. Бассейн одинаково удобен обеим группам: у поверхности отрабатывают первые нырки, а глубокая часть уходит на сорок два метра — в один день в одной воде.</p></article>
+          <article class="feature-card"><h3>Билеты</h3><p>Каждый берёт сам: так дешевле и гибче. Подскажем, какие рейсы стыкуются с автобусом, и поможем собрать маршрут.</p></article>
+        </div>
+        <p class="arrival-note">Ночь с 24 на 25 марта в Ханчжоу бронируете сами — подскажем отель рядом с теми, кто летит вашим рейсом.</p>
+        <div class="where-grid" aria-label="Фотографии маршрута до X-Water">
+          <div class="where-photo"><img src="image/X-Water/1313Где.jpg" alt="Пейзаж маршрута в Юньнане" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где.jpg" alt="Дорога по Юньнаню" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где1.jpg" alt="Горный пейзаж Юньнаня" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где231.jpg" alt="Место экскурсии в Юньнане" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где1313.jpg" alt="Скалы и долина Юньнаня" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где3123.jpg" alt="Панорама Юньнаня" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где34131.jpg" alt="Горный маршрут в Юньнане" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где313312.jpg" alt="Пейзаж по дороге в X-Water" loading="lazy" decoding="async"></div>
+          <div class="where-photo"><img src="image/X-Water/Где31231123.jpg" alt="Вид на долину Юньнаня" loading="lazy" decoding="async"></div>
+        </div>
+      </div>
+    </section>
+    <section class="stay-section" id="xwater-stay" aria-labelledby="stay-title">
+      <div class="wrap stay-layout">
+        <div class="stay-copy"><p class="mono" style="color:var(--cy)">ПРОЖИВАНИЕ · X WATER</p><h2 id="stay-title">Живём на месте</h2><p>Дайв-отель и бассейн — это одно здание: от номера до воды пара минут, а из окон некоторых номеров видно саму чашу, подсвеченную изнутри. На этаже ресторан, дайв-шоп и классы для теории, так что между тренировкой и занятием никуда не едешь. Номера разные — от обычных двухместных до семейных с двухъярусной кроватью и детских тематических, где кровать сделана в виде подводной лодки.</p></div>
+        <div class="stay-grid" aria-label="Фотографии отеля X-Water">
+          <button class="stay-photo" type="button" data-stay-photo="image/X-Water/Отель.jpg" aria-label="Открыть фото отеля X-Water"><img src="image/X-Water/Отель.jpg" alt="Отель X-Water" loading="lazy" decoding="async"></button>
+          <button class="stay-photo" type="button" data-stay-photo="image/X-Water/Отель1.jpg" aria-label="Открыть фото номера отеля"><img src="image/X-Water/Отель1.jpg" alt="Номер в отеле X-Water" loading="lazy" decoding="async"></button>
+          <button class="stay-photo" type="button" data-stay-photo="image/X-Water/Отель2.jpg" aria-label="Открыть фото номера отеля"><img src="image/X-Water/Отель2.jpg" alt="Интерьер отеля X-Water" loading="lazy" decoding="async"></button>
+          <button class="stay-photo" type="button" data-stay-photo="image/X-Water/Отель3.jpg" aria-label="Открыть фото номера отеля"><img src="image/X-Water/Отель3.jpg" alt="Номер для гостей X-Water" loading="lazy" decoding="async"></button>
+          <button class="stay-photo" type="button" data-stay-photo="image/X-Water/Отель4.jpg" aria-label="Открыть фото номера отеля"><img src="image/X-Water/Отель4.jpg" alt="Интерьер номера X-Water" loading="lazy" decoding="async"></button>
+          <button class="stay-photo" type="button" data-stay-photo="image/X-Water/Отель54.jpg" aria-label="Открыть фото семейного номера"><img src="image/X-Water/Отель54.jpg" alt="Семейный номер в отеле X-Water" loading="lazy" decoding="async"></button>        </div>
+      </div>
+    </section>
+    <dialog class="stay-lightbox" id="stay-lightbox" aria-label="Фотография отеля"><button class="stay-lightbox-close" id="stay-lightbox-close" type="button" aria-label="Закрыть фотографию">×</button><img id="stay-lightbox-image" alt=""></dialog>
+    <section class="logistics-section" id="logistics">
+      <div class="wrap">
+        <div class="section-heading"><p class="mono">ПЕРЕД ВЫЛЕТОМ</p><h2>Логистика выезда</h2></div>
+        <div class="logistics-grid">
+          <article class="logistics-card"><h3>Перелёт</h3><p>Основной аэропорт выезда — Куньмин Чангшуй. Маршрут из вашего города согласовывается индивидуально.</p></article>
+          <article class="logistics-card"><h3>Проживание</h3><p>Отель подбирается возле тренировочной базы. Окончательный вариант и бронирование подтверждаются перед поездкой.</p></article>
+          <article class="logistics-card"><h3>Снаряжение</h3><p>Личный гидрокостюм и маска предпочтительны. Длинные ласты и грузовой пояс команда подберёт по месту.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+      <div class="wrap faq-inner">
+        <div class="section-heading"><p class="mono">ВОПРОСЫ УЧАСТНИКОВ</p><h2>FAQ по X Water</h2></div>
+        <div class="faq-list" id="faq-list">
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a1">Нужен ли опыт глубоких нырков?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a1" aria-hidden="true" inert><div class="faq-answer-inner"><p>Опыт приветствуется, но рабочая глубина подбирается индивидуально после проверки навыков и состояния фридайвера.</p></div></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a2">Нужна ли виза для поездки в Китай?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a2" aria-hidden="true" inert><div class="faq-answer-inner"><p>Визовые требования зависят от гражданства и действующих правил въезда. Актуальную информацию проверяем перед бронированием билетов.</p></div></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a3">Что входит в перелёт и проживание?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a3" aria-hidden="true" inert><div class="faq-answer-inner"><p>Перелёт и проживание оплачиваются отдельно по вашему маршруту и выбранному отелю. Организация трансфера по программе обсуждается с участниками.</p></div></div></article>
+          <article class="faq-item"><h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-a4">Можно ли сдать сертификацию?<span class="faq-icon">+</span></button></h3><div class="faq-answer" id="faq-a4" aria-hidden="true" inert><div class="faq-answer-inner"><p>Возможность прохождения нормативов обсуждается индивидуально с инструкторами и зависит от подготовки и требований к допуску.</p></div></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="request-section" id="request">
+      <div class="wrap">
+        <div class="request-card">
+          <div class="request-copy"><p class="mono">ЮНЬНАНЬ · X WATER · КИТАЙ</p><h2>Записаться на выезд X Water</h2><p>Расскажите о своём опыте и уровне глубины — команда подберёт формат участия.</p></div>
+          <form class="request-form" id="request-form" novalidate>
+            <input type="hidden" name="destination" value="X Water">
+            <div class="form-row">
+              <div class="field"><label for="request-name">Имя</label><input id="request-name" name="name" autocomplete="name" placeholder="Как к вам обращаться" required></div>
+              <div class="field"><label for="request-contact">Телефон или Telegram</label><input id="request-contact" name="contact" autocomplete="tel" placeholder="+7 982 552-22-55 или ваш Telegram" aria-describedby="request-contact-error" aria-invalid="false" required><span class="contact-error" id="request-contact-error" hidden>Введите корректный номер телефона или ник в Telegram</span></div>
+            </div>
+            <div class="field"><label for="request-level">Ваш уровень</label><select id="request-level" name="level"><option value="">Выберите уровень</option><option>Начинаю с нуля</option><option>Есть базовый курс</option><option>Опытный фридайвер</option></select></div>
+            <div class="field"><label for="request-comment">Комментарий</label><textarea id="request-comment" name="comment" placeholder="Максимальная глубина, опыт или вопрос"></textarea></div>
+            <button class="btn btn-primary" type="submit">Отправить заявку</button>
+            <p class="form-note" id="form-note" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div><a class="footer-brand" href="index.html" aria-label="Главная"><img src="image/logo.png" alt="FREEDIVING INTERNATIONAL" class="header-logo"></a><p class="footer-description">Профессиональная школа фридайвинга. Экспедиции и курсы по всему миру с 2018 года.</p><div class="footer-socials"><a class="footer-social" href="https://t.me/FreedivingInternational" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24"><path d="m21 3-7.5 18-3.8-7.1L3 10.5 21 3Z"/><path d="m9.7 13.9 5-5"/></svg></a><a class="footer-social" href="https://youtube.com/@freedivinginternational?si=vSR8GmRDaplcf1Ar" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8Z"/><path d="m9.5 15.5 6-3.5-6-3.5z"/></svg></a><a class="footer-social" href="https://www.instagram.com/freedivinginternational?fqnt=N29tbG94MmZxaWN3" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.7h.01"/></svg></a></div></div>
+      <div><h2 class="footer-title">Направления</h2><ul class="footer-list"><li>Dahab (Египет)</li><li>Kash (Турция)</li><li>Анапа (Большой Утриш)</li><li>Philippines (Panglao, Coron)</li><li>Москва (бассейн МЧС)</li><li>Спас-Каменка</li><li>X Water (Китай)</li><li>Санкт-Петербург (А-30)</li></ul></div>
+      <div><h2 class="footer-title">Навигация</h2><ul class="footer-list"><li><a href="index.html#about">О школе</a></li><li><a href="courses.html">Курсы</a></li><li><a href="tours.html">Туры</a></li><li><a href="#coaches">Тренеры</a></li><li><a href="#faq">FAQ</a></li><li><a href="#request">Контакты</a></li></ul></div>
+      <div><h2 class="footer-title">Контакты</h2><ul class="footer-list"><li><span class="footer-contact-label">Телефон / Telegram</span><span class="footer-contact-value">+7 982 552-22-55 или @FreedivingInternational</span></li><li><span class="footer-contact-label">Локации школы</span><span class="footer-contact-value">Дахаб · Юньнань · Санкт-Петербург</span></li></ul></div>
+    </div>
+    <p class="footer-bottom">© 2018–2026 FREEDIVING INTERNATIONAL. Все права защищены. <span class="developer-credit">· Разработка сайта — Данила · Telegram: <a href="https://t.me/DG8879" target="_blank" rel="noopener noreferrer">@DG8879</a></span></p>
+  </footer>
+  <script>
+    const $=selector=>document.querySelector(selector);
+    const menuToggle=$("#menu-toggle"),mobileMenu=$("#site-menu");
+    function setMenuOpen(open){menuToggle.setAttribute("aria-expanded",String(open));mobileMenu.classList.toggle("is-open",open);document.body.classList.toggle("menu-open",open)}
+    menuToggle.addEventListener("click",()=>setMenuOpen(menuToggle.getAttribute("aria-expanded")!=="true"));
+    mobileMenu.addEventListener("click",event=>{if(event.target.closest("a"))setMenuOpen(false)});
+    window.addEventListener("resize",()=>{if(innerWidth>=1024)setMenuOpen(false)});
+    const stayLightbox=document.getElementById("stay-lightbox"),stayLightboxImage=document.getElementById("stay-lightbox-image");
+    document.querySelectorAll(".stay-photo").forEach(button=>button.addEventListener("click",()=>{const image=button.querySelector("img");stayLightboxImage.src=button.dataset.stayPhoto;stayLightboxImage.alt=image.alt;stayLightbox.showModal()}));
+    document.getElementById("stay-lightbox-close").addEventListener("click",()=>stayLightbox.close());
+    stayLightbox.addEventListener("click",event=>{if(event.target===stayLightbox)stayLightbox.close()});
+document.querySelectorAll(".faq-question").forEach(button=>button.addEventListener("click",()=>{
+      const open=button.getAttribute("aria-expanded")!=="true";
+      document.querySelectorAll(".faq-question").forEach(item=>{
+        item.setAttribute("aria-expanded","false");
+        const panel=$("#"+item.getAttribute("aria-controls"));
+        panel.classList.remove("is-open");panel.setAttribute("aria-hidden","true");panel.toggleAttribute("inert",true);
+      });
+      if(open){button.setAttribute("aria-expanded","true");const panel=$("#"+button.getAttribute("aria-controls"));panel.classList.add("is-open");panel.setAttribute("aria-hidden","false");panel.toggleAttribute("inert",false)}
+    }));
+
+    function validContact(value){const contact=value.trim();if(/^@[A-Za-z0-9_]{5,32}$/.test(contact))return true;const digits=contact.replace(/\D/g,"");return /^(?:\+7|7|8|\+)/.test(contact)&&/^\+?[\d\s()-]+$/.test(contact)&&digits.length>=10&&digits.length<=15}
+    const form=$("#request-form"),nameField=$("#request-name"),contact=$("#request-contact"),contactError=$("#request-contact-error");
+    contact.addEventListener("input",()=>{if(contact.classList.contains("invalid")&&validContact(contact.value)){contact.classList.remove("invalid");contact.setAttribute("aria-invalid","false");contactError.hidden=true}});
+    form.addEventListener("submit",event=>{
+      event.preventDefault();
+      if(!nameField.value.trim()){nameField.classList.add("invalid");nameField.focus();return}
+      nameField.classList.remove("invalid");
+      if(!validContact(contact.value)){contact.classList.add("invalid");contact.setAttribute("aria-invalid","true");contactError.hidden=false;contact.focus();return}
+      contact.classList.remove("invalid");contact.setAttribute("aria-invalid","false");contactError.hidden=true;
+      $("#form-note").textContent="Контакт проверен. Для отправки заявок потребуется подключить сервер.";
+    });
+  </script>
+<div id="tg-popup" role="dialog" aria-modal="true" aria-labelledby="tg-popup-title" aria-hidden="true"><div class="tg-popup-card"><button id="tg-popup-close" type="button" aria-label="Закрыть">×</button><span class="tg-popup-kicker">FREEDIVING INTERNATIONAL</span><h2 id="tg-popup-title">Будьте в курсе наших выездов</h2><p>Присоединяйтесь к нашему Telegram-каналу Freediving International School — анонсы выездов, разборы техники и закрытые материалы</p><a class="tg-popup-join" id="tg-popup-join" href="https://t.me/FreedivingInternationalSchool" target="_blank" rel="noopener">Вступить в группу</a></div></div>
+<script id="tg-popup-script">
+(()=>{const popup=document.getElementById("tg-popup"),close=document.getElementById("tg-popup-close"),join=document.getElementById("tg-popup-join");if(!popup||!close||!join)return;const nextKey="tgNextShowTime",joinedKey="tgJoinedThisSession",sessionKey="tgPopupSessionStarted",initialDelay=300000,repeatDelay=600000;let timer;if(!sessionStorage.getItem(sessionKey)){sessionStorage.setItem(sessionKey,String(Date.now()));localStorage.setItem(nextKey,String(Date.now()+initialDelay))}function schedule(){if(sessionStorage.getItem(joinedKey))return;const next=Number(localStorage.getItem(nextKey));timer=window.setTimeout(()=>{if(sessionStorage.getItem(joinedKey))return;popup.classList.add("is-visible");popup.setAttribute("aria-hidden","false")},Math.max(0,next-Date.now()))}function hide(){popup.classList.remove("is-visible");popup.setAttribute("aria-hidden","true");localStorage.setItem(nextKey,String(Date.now()+repeatDelay));schedule()}close.addEventListener("click",hide);join.addEventListener("click",()=>{sessionStorage.setItem(joinedKey,"1");localStorage.removeItem(nextKey);window.clearTimeout(timer)});schedule()})();
+</script>
+  <script src="site-public.js" defer></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
