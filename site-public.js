@@ -51,6 +51,8 @@
       localStorage.setItem("visitorCountry", country);
     }
     const body = JSON.stringify({ type: "visit", page, device, country, visitorId });
+    const payload = new Blob([body], { type: "text/plain;charset=utf-8" });
+    if (navigator.sendBeacon && navigator.sendBeacon(endpoint, payload)) return;
     fetch(endpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body, keepalive: true }).catch(() => {});
   }
 
@@ -101,7 +103,9 @@
       event.stopImmediatePropagation();
       const name = nameInput.value.trim();
       const contact = contactInput.value.trim();
-      const direction = field(form, "direction", "destination", "trip") || pageDirection();
+      const selectedPlan = field(form, "plan");
+      const baseDirection = field(form, "direction", "destination", "trip") || pageDirection();
+      const direction = selectedPlan ? `${baseDirection} — ${selectedPlan}` : baseDirection;
       if (!name) {
         setStatus(form, "Введите имя.", true);
         nameInput.focus();
